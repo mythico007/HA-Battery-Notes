@@ -63,3 +63,12 @@ body:
       placeholder: ex. 1
     validations:
       required: true
+
+  - type: input
+    id: battery_low_threshold
+    attributes:
+      label: Model-specific battery low threshold (%)
+      description: Optional whole number from 0 to 99. Leave blank or enter 0 to use the integration default.
+      placeholder: ex. 20
+    validations:
+      required: false
