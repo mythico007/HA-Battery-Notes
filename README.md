@@ -20,9 +20,8 @@ Battery Notes Plus supports model-specific low-battery thresholds in the device
 library. When a matching device is discovered, its library entry can provide an
 initial threshold tailored to that model instead of relying on the global
 default. You can adjust it for an individual battery note or use a
-[threshold group](https://mythico007.github.io/HA-Battery-Notes-Plus/configuration/#battery-threshold-groups-and-bulk-updates).
-See the [library guide](https://mythico007.github.io/HA-Battery-Notes-Plus/library)
-for how to define a model threshold.
+[threshold group](docs/configuration.md#battery-threshold-groups-and-bulk-updates).
+See the [library guide](docs/library.md) for how to define a model threshold.
 
 **Dashboard cards usage**
 
