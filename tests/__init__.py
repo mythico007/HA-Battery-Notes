@@ -1,4 +1,4 @@
-"""Tests for Battery Notes integration."""
+"""Tests for Battery Notes Plus integration."""
 
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 

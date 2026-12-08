@@ -1,7 +1,7 @@
-"""Tests for migrating legacy Battery Notes config entries."""
+"""Tests for migrating legacy Battery Notes Plus config entries."""
 
 import pytest
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_BATTERY_QUANTITY,
     CONF_BATTERY_TYPE,

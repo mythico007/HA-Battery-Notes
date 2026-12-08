@@ -1,10 +1,10 @@
-"""Tests for Battery Notes services."""
+"""Tests for Battery Notes Plus services."""
 
 from datetime import datetime, timedelta
 from types import MappingProxyType
 
 import pytest
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.const import (
     ATTR_AREA_NAME,
     ATTR_BATTERY_LAST_REPLACED,
     ATTR_BATTERY_LAST_REPLACED_DAYS,
@@ -201,7 +201,7 @@ async def test_set_battery_replaced_unconfigured_source(
     await hass.async_block_till_done()
 
     assert error.value.translation_domain == DOMAIN
-    assert error.value.translation_key == "not_configured_in_battery_notes"
+    assert error.value.translation_key == "not_configured_in_battery_notes_plus"
     assert error.value.translation_placeholders == {
         "source": next(iter(unconfigured_target.values()))
     }

@@ -1,4 +1,4 @@
-"""Fixtures for Battery Notes tests."""
+"""Fixtures for Battery Notes Plus tests."""
 
 from asyncio import Handle
 from collections.abc import Callable, Generator
@@ -8,7 +8,7 @@ from types import MappingProxyType
 from unittest.mock import AsyncMock, MagicMock, mock_open, patch
 
 import pytest
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_BATTERY_PERCENTAGE_TEMPLATE,
     CONF_BATTERY_QUANTITY,
@@ -26,7 +26,7 @@ from custom_components.battery_notes.const import (
     DOMAIN,
     SUBENTRY_BATTERY_NOTE,
 )
-from custom_components.battery_notes.library import DATA_LIBRARY, Library
+from custom_components.battery_notes_plus.library import DATA_LIBRARY, Library
 from pytest_homeassistant_custom_component.common import MockConfigEntry, load_fixture
 from pytest_homeassistant_custom_component.syrupy import HomeAssistantSnapshotExtension
 from syrupy.assertion import SnapshotAssertion
@@ -63,7 +63,7 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 def mock_setup_entry() -> Generator[AsyncMock]:
     """Override async_setup_entry."""
     with patch(
-        "custom_components.battery_notes.async_setup_entry", return_value=True
+        "custom_components.battery_notes_plus.async_setup_entry", return_value=True
     ) as mock_setup_entry:
         yield mock_setup_entry
 
@@ -72,14 +72,14 @@ def mock_setup_entry() -> Generator[AsyncMock]:
 def mock_library_updater() -> Generator[MagicMock]:
     """Mock library downloads, schema copying, and the daily update subscription."""
     with patch(
-        "custom_components.battery_notes.LibraryUpdater", autospec=True
+        "custom_components.battery_notes_plus.LibraryUpdater", autospec=True
     ) as updater:
         yield updater.return_value
 
 
 @pytest.fixture
 def mock_config_entry(request: pytest.FixtureRequest) -> MockConfigEntry:
-    """Create a Battery Notes entry with default options."""
+    """Create a Battery Notes Plus entry with default options."""
     options = {
         CONF_SHOW_ALL_DEVICES: False,
         CONF_HIDE_BATTERY: False,
@@ -102,7 +102,7 @@ def mock_config_entry(request: pytest.FixtureRequest) -> MockConfigEntry:
     options[CONF_ADVANCED_SETTINGS] = advanced_options
     return MockConfigEntry(
         domain=DOMAIN,
-        title="Battery Notes",
+        title="Battery Notes Plus",
         version=5,
         data={},
         options=options,
@@ -113,7 +113,7 @@ def mock_config_entry(request: pytest.FixtureRequest) -> MockConfigEntry:
 def _mock_library_file() -> Generator[MagicMock]:
     """Provide a fixed library JSON file through the normal file reader."""
     with patch(
-        "custom_components.battery_notes.library.open",
+        "custom_components.battery_notes_plus.library.open",
         mock_open(read_data=load_fixture("library.json")),
     ) as library_file:
         yield library_file
@@ -253,7 +253,7 @@ def source_template_entry(
         request,
         "param",
         {
-            CONF_BATTERY_PERCENTAGE_TEMPLATE: '{{ states(battery_notes_source_entity("sensor", "battery", "%")) }}',
+            CONF_BATTERY_PERCENTAGE_TEMPLATE: '{{ states(battery_notes_plus_source_entity("sensor", "battery", "%")) }}',
         },
     )
     if isinstance(advanced, str):

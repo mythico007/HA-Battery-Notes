@@ -2,9 +2,9 @@
 
 ## Battery Low
 
-`battery_notes.battery_became_low`
+`battery_notes_plus.battery_became_low`
 
-The **Battery became low** trigger is available under **Battery Notes** in the
+The **Battery became low** trigger is available under **Battery Notes Plus** in the
 automation editor. It listens to the [Battery Threshold event](./events.md#battery-threshold)
 and fires when `battery_low` is true, according to the selected event types below.
 
@@ -61,7 +61,7 @@ regular reminders, schedule that action in a separate automation.
 alias: Battery Low
 mode: queued
 triggers:
-  - trigger: battery_notes.battery_became_low
+  - trigger: battery_notes_plus.battery_became_low
     options:
       event_types: all
 actions:
@@ -74,7 +74,7 @@ actions:
 
 ## Battery No Longer Low
 
-`battery_notes.battery_no_longer_low`
+`battery_notes_plus.battery_no_longer_low`
 
 The **Battery no longer low** trigger listens to the
 [Battery Threshold event](./events.md#battery-threshold) and fires when
@@ -110,7 +110,7 @@ This dismisses a notification identified by the source device and entity IDs:
 alias: Battery No Longer Low
 mode: queued
 triggers:
-  - trigger: battery_notes.battery_no_longer_low
+  - trigger: battery_notes_plus.battery_no_longer_low
 actions:
   - action: persistent_notification.dismiss
     data:
@@ -119,7 +119,7 @@ actions:
 
 ## Battery Was Not Reported
 
-`battery_notes.battery_was_not_reported`
+`battery_notes_plus.battery_was_not_reported`
 
 The **Battery was not reported** trigger listens to the
 [Battery Not Reported event](./events.md#battery-not-reported) raised by the
@@ -127,7 +127,7 @@ The **Battery was not reported** trigger listens to the
 The action raises an event for each eligible battery note whose last report is
 older than `days_last_reported`, or which has never reported.
 
-Call or schedule `battery_notes.check_battery_last_reported` with `raise_events`
+Call or schedule `battery_notes_plus.check_battery_last_reported` with `raise_events`
 enabled (default) to fire this trigger.
 
 !!! warning
@@ -139,7 +139,7 @@ enabled (default) to fire this trigger.
 ``` yaml
 mode: queued
 triggers:
-  - trigger: battery_notes.battery_was_not_reported
+  - trigger: battery_notes_plus.battery_was_not_reported
 ```
 
 ### Trigger Variables
@@ -161,7 +161,7 @@ triggers:
 
 ## Battery Was Not Replaced
 
-`battery_notes.battery_was_not_replaced`
+`battery_notes_plus.battery_was_not_replaced`
 
 The **Battery was not replaced** trigger listens to the
 [Battery Not Replaced event](./events.md#battery-not-replaced) raised by the
@@ -169,7 +169,7 @@ The **Battery was not replaced** trigger listens to the
 The action raises an event for each eligible battery note whose replacement
 date is older than `days_last_replaced`.
 
-Call or schedule `battery_notes.check_battery_last_replaced` with `raise_events`
+Call or schedule `battery_notes_plus.check_battery_last_replaced` with `raise_events`
 enabled (default) to fire this trigger.
 
 !!! warning
@@ -181,7 +181,7 @@ enabled (default) to fire this trigger.
 ``` yaml
 mode: queued
 triggers:
-  - trigger: battery_notes.battery_was_not_replaced
+  - trigger: battery_notes_plus.battery_was_not_replaced
 ```
 
 ### Trigger Variables
@@ -213,11 +213,11 @@ triggers:
   - trigger: time
     at: "09:00:00"
 actions:
-  - action: battery_notes.check_battery_last_reported
+  - action: battery_notes_plus.check_battery_last_reported
     data:
       days_last_reported: 7
       raise_events: true
-  - action: battery_notes.check_battery_last_replaced
+  - action: battery_notes_plus.check_battery_last_replaced
     data:
       days_last_replaced: 365
       raise_events: true
@@ -225,7 +225,7 @@ actions:
 
 ## Battery Has Increased
 
-`battery_notes.battery_has_increased`
+`battery_notes_plus.battery_has_increased`
 
 The **Battery has increased** trigger listens to the
 [Battery Increased event](./events.md#battery-increased). For percentage sources,
@@ -242,7 +242,7 @@ current and previous levels.
 
 | Member                               | Type                 | Description                                                                                                      |
 | ------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `trigger.platform`                   | `string`             | Always `battery_notes.battery_has_increased`.                                                                    |
+| `trigger.platform`                   | `string`             | Always `battery_notes_plus.battery_has_increased`.                                                                    |
 | `trigger.description`                | `string`             | Always `battery has increased`.                                                                                  |
 | `trigger.device_id`                  | `string`             | The source device ID, or an empty string for a standalone entity note.                                           |
 | `trigger.source_entity_id`           | `string`             | The source entity ID, or an empty string for a device note.                                                      |
@@ -266,9 +266,9 @@ increase as a battery replacement, connect it to Set Battery Replaced:
 alias: Record Battery Replacement After Increase
 mode: queued
 triggers:
-  - trigger: battery_notes.battery_has_increased
+  - trigger: battery_notes_plus.battery_has_increased
 actions:
-  - action: battery_notes.set_battery_replaced
+  - action: battery_notes_plus.set_battery_replaced
     data:
       device_id: "{{ trigger.device_id }}"
       source_entity_id: "{{ trigger.source_entity_id }}"
@@ -276,9 +276,9 @@ actions:
 
 ## Battery Was Replaced
 
-`battery_notes.battery_was_replaced`
+`battery_notes_plus.battery_was_replaced`
 
-The **Battery was replaced** trigger is available under **Battery Notes** in the
+The **Battery was replaced** trigger is available under **Battery Notes Plus** in the
 automation editor. It fires when a battery is marked as replaced by the
 [replacement button](./entities.md#battery-replaced) or the
 [Set Battery Replaced action](./actions.md#set-battery-replaced), at the same
@@ -303,7 +303,7 @@ time as the [Battery Replaced event](./events.md#battery-replaced).
 alias: Battery Replaced
 mode: queued
 triggers:
-  - trigger: battery_notes.battery_was_replaced
+  - trigger: battery_notes_plus.battery_was_replaced
 actions:
   - action: persistent_notification.create
     data:

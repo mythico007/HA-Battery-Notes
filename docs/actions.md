@@ -2,7 +2,7 @@
 
 ## Set Battery Replaced
 
-`battery_notes.set_battery_replaced`
+`battery_notes_plus.set_battery_replaced`
 
 For updating the [battery replaced date](./entities.md#battery-replaced). This allows you to change the date a battery was replaced.
 
@@ -18,7 +18,7 @@ You must specify either a device_id or entity_id, entity_id will be used in pref
 
 ## Check Battery Last Replaced
 
-`battery_notes.check_battery_last_replaced`
+`battery_notes_plus.check_battery_last_replaced`
 
 For getting a response or raising events for devices that haven't replaced their battery.  
 
@@ -44,7 +44,7 @@ See how to use this action in the [community contributions](./community.md)
 
 ## Check Battery Last Reported
 
-`battery_notes.check_battery_last_reported`
+`battery_notes_plus.check_battery_last_reported`
 
 For getting a response or raising events for devices that haven't reported their battery level.  
 
@@ -68,7 +68,7 @@ See how to use this action in the [community contributions](./community.md)
 
 ## Check Battery Low
 
-`battery_notes.check_battery_low`
+`battery_notes_plus.check_battery_low`
 
 For getting a response or raising events for devices that have a battery low status.  
 

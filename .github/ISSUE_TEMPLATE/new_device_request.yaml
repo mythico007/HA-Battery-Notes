@@ -6,16 +6,16 @@ body:
   - type: markdown
     attributes:
       value: |
-        The battery library is a JSON document at [library/library.json](https://github.com/andrew-codechimp/HA-Battery-Notes/blob/main/library/library.json)
+        The battery library is a JSON document at [library/library.json](https://github.com/mythico007/HA-Battery-Notes-Plus/blob/main/library/library.json)
         To contribute, submit your device details via this form and the relevant code changes will be proposed on your behalf.
 
-        If you add a device manually in Battery Notes you will be able to see the details required at the top of the battery details panel, which is also available in the configure panel for the device within the Battery Notes integration once you have added it.
+        If you add a device manually in Battery Notes Plus you will be able to see the details required at the top of the battery details panel, which is also available in the configure panel for the device within the Battery Notes Plus integration once you have added it.
         To see your devices, click here:
 
         [![Open your Home Assistant instance and show your devices.](https://my.home-assistant.io/badges/devices.svg)](https://my.home-assistant.io/redirect/devices/)
 
         The title above is not used and will be updated automatically.
-        Manufacturer and Model should be exactly what is displayed when you add a device to Battery Notes manually, depending on the integration a Model ID may be shown in brackets at the end of the model on the device screen, ensure that this is entered separately.
+        Manufacturer and Model should be exactly what is displayed when you add a device to Battery Notes Plus manually, depending on the integration a Model ID may be shown in brackets at the end of the model on the device screen, ensure that this is entered separately.
         If your device has a Model ID or HW Version then these must be included.
         If your device has a blank Manufacturer or Model these cannot be added to the library, please don't try, but you can still add a battery note manually.
 

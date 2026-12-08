@@ -25,9 +25,9 @@ sort:
   - state
 ```
 
-### Battery Notes Card
+### Battery Notes Plus Card
 
-[Battery Notes Card](https://github.com/vitals5/battery-notes-card) by vitals5 is a modern, responsive, and highly customizable dashboard card designed as a dedicated companion for Battery Notes.
+[Battery Notes Plus Card](https://github.com/vitals5/battery-notes-card) by vitals5 is a modern, responsive, and highly customizable dashboard card designed as a dedicated companion for Battery Notes Plus.
 
 Default configuration below, see vitals5's repo for more configuration options.
 
@@ -43,7 +43,7 @@ The overview video is available on YouTube [here](https://youtu.be/D403Vy2VaFA)
 
 ``` yaml
 {% set ns_batteries = namespace(batteries={}) %}
-{% for entity_id in integration_entities('battery_notes') if entity_id is search('_battery_type$', ignorecase=False) -%}
+{% for entity_id in integration_entities('battery_notes_plus') if entity_id is search('_battery_type$', ignorecase=False) -%}
  {% set battery_type = states[entity_id].state %}
  {% set battery_split = battery_type.split('×') %}
  {% if battery_split | length > 1 %}
@@ -114,7 +114,7 @@ Raise a persistent notification when a battery is low, dismiss when it's not low
 
 !!! note
 
-    Battery Threshold events are only raised when the device has a Battery+ entity or a [Battery Low Template](./index.md#battery-low-template) is added to the Battery Notes configuration.
+    Battery Threshold events are only raised when the device has a Battery+ entity or a [Battery Low Template](./index.md#battery-low-template) is added to the Battery Notes Plus configuration.
 
     The template condition within the low condition will cause a notification immediately when any device has a low battery. Set this to true if you have implemented an automation to schedule the check_battery_low action and only want notifications at specific times.
 
@@ -124,13 +124,13 @@ description: Battery Low Notification with auto dismiss
 mode: queued
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_threshold
+    event_type: battery_notes_plus_battery_threshold
     event_data:
       battery_low: true
     id: low
     alias: Battery went low
   - trigger: event
-    event_type: battery_notes_battery_threshold
+    event_type: battery_notes_plus_battery_threshold
     event_data:
       battery_low: false
     id: high
@@ -178,7 +178,7 @@ triggers:
     at: "09:00:00"
 conditions: []
 actions:
-  - action: battery_notes.check_battery_low
+  - action: battery_notes_plus.check_battery_low
 ```
 
 ### Check Battery Low weekly reminder
@@ -198,7 +198,7 @@ triggers:
     to: "on"
 conditions: []
 actions:
-  - action: battery_notes.check_battery_low
+  - action: battery_notes_plus.check_battery_low
     data: {}
 ```
 
@@ -207,14 +207,14 @@ actions:
 If you want a single message sent to your email or other notification service you can use the Check battery low action response to build a summary.
 
 ``` yaml
-alias: Battery Notes - Low Battery Summary
+alias: Battery Notes Plus - Low Battery Summary
 description: Send a single summary of all low batteries daily
 triggers:
   - trigger: time
     at: "09:00:00"
 conditions: []
 actions:
-  - action: battery_notes.check_battery_low
+  - action: battery_notes_plus.check_battery_low
     metadata: {}
     data:
       raise_events: false
@@ -241,22 +241,22 @@ Devices with a low battery are grouped by battery type and quantities are added 
 Change `todo_list` to use another to-do list. Rechargeable and irreplaceable batteries are skipped.
 
 ``` yaml
-alias: Battery Notes - Battery Low Shopping List
+alias: Battery Notes Plus - Battery Low Shopping List
 description: Add the batteries needed for low devices to a to-do list, one item per battery type
 mode: queued
 triggers:
   - trigger: time
     at: "09:00:00"
   - trigger: event
-    event_type: battery_notes_battery_threshold
+    event_type: battery_notes_plus_battery_threshold
   - trigger: event
-    event_type: battery_notes_battery_replaced
+    event_type: battery_notes_plus_battery_replaced
 conditions: []
 actions:
   - variables:
       todo_list: todo.shopping_list
       prefix: "Batteries: "
-  - action: battery_notes.check_battery_low
+  - action: battery_notes_plus.check_battery_low
     data:
       raise_events: false
     response_variable: battery_check_response
@@ -334,7 +334,7 @@ Mark a battery as replaced when there is an increase in battery level.
 
 !!! note
 
-    Battery Increased events are only raised when the device has a Battery+ entity or a [Battery Low Template](./index.md#battery-low-template) is added to the Battery Notes configuration.
+    Battery Increased events are only raised when the device has a Battery+ entity or a [Battery Low Template](./index.md#battery-low-template) is added to the Battery Notes Plus configuration.
 
 ``` yaml
 alias: Battery Replaced
@@ -342,10 +342,10 @@ description: Battery Replaced
 mode: queued
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_increased
+    event_type: battery_notes_plus_battery_increased
 conditions: []
 actions:
-  - action: battery_notes.set_battery_replaced
+  - action: battery_notes_plus.set_battery_replaced
     data:
       device_id: "{{ trigger.event.data.device_id }}"
       source_entity_id: "{{ trigger.event.data.source_entity_id }}"
@@ -359,7 +359,7 @@ description: Battery Increased Notification
 mode: queued
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_increased
+    event_type: battery_notes_plus_battery_increased
 conditions: []
 actions:
   - action: persistent_notification.create
@@ -384,7 +384,7 @@ triggers:
     at: "09:00:00"
 conditions: []
 actions:
-  - action: battery_notes.check_battery_last_reported
+  - action: battery_notes_plus.check_battery_last_reported
     data:
       days_last_reported: 2
 ```
@@ -404,7 +404,7 @@ mode: queued
 max: 30
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_not_reported
+    event_type: battery_notes_plus_battery_not_reported
 conditions: []
 actions:
   - action: persistent_notification.create
@@ -427,7 +427,7 @@ It then adds all devices to a todo list.
 
 ``` yaml
 sequence:
-  - action: battery_notes.check_battery_last_replaced
+  - action: battery_notes_plus.check_battery_last_replaced
     data:
       days_last_replaced: 365
       raise_events: false
@@ -461,7 +461,7 @@ triggers:
     value_template: "{{ now().day == 1 }}"
 conditions: []
 actions:
-  - action: battery_notes.check_battery_last_replaced
+  - action: battery_notes_plus.check_battery_last_replaced
     data:
       days_last_replaced: 365
 ```
@@ -481,7 +481,7 @@ mode: queued
 max: 30
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_not_replaced
+    event_type: battery_notes_plus_battery_not_replaced
 conditions: []
 actions:
   - action: persistent_notification.create
@@ -502,7 +502,7 @@ To call the battery replaced action from an entity trigger you will need the dev
 
 ``` yaml
 actions:
-  - action: battery_notes.set_battery_replaced
+  - action: battery_notes_plus.set_battery_replaced
     data:
       device_id: "{{ device_id(trigger.entity_id) }}"
 ```
@@ -513,4 +513,4 @@ A collection of Blueprints are available [here](./blueprints.md).
 
 ## Contributing
 
-If you want to contribute then [edit this page](https://github.com/andrew-codechimp/HA-Battery-Notes/edit/main/docs/community.md) and submit a pull request.
+If you want to contribute then [edit this page](https://github.com/mythico007/HA-Battery-Notes-Plus/edit/main/docs/community.md) and submit a pull request.

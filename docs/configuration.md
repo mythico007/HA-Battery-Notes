@@ -1,6 +1,6 @@
 # Configuration
 
-Global configuration settings can be changed by selecting the configuration cog on the main Battery Notes service.
+Global configuration settings can be changed by selecting the configuration cog on the main Battery Notes Plus service.
 
 | <div style="width:200px">Name</div> | Description                                                                                                                                                                                                                                                                                                                                                              |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -8,15 +8,15 @@ Global configuration settings can be changed by selecting the configuration cog 
 | Hide battery                        | Hide the standard battery when adding Battery+. This will not effect existing dashboards, automations etc.                                                                                                                                                                                                                                                               |
 | Round battery                       | Round battery+ to whole percentages.                                                                                                                                                                                                                                                                                                                                     |
 | Default battery low threshold       | The fallback threshold when a note has no non-zero individual or assigned group threshold. A library-matched model can provide an initial per-note value. |
-| Default battery increase threshold  | The default threshold where the battery_notes_battery_increased event is fired, use this event for battery replaced automations. The threshold is the difference in increase between previous and current battery level. Can be overridden per group or device in configuration.                                                                                            |
+| Default battery increase threshold  | The default threshold where the battery_notes_plus_battery_increased event is fired, use this event for battery replaced automations. The threshold is the difference in increase between previous and current battery level. Can be overridden per group or device in configuration.                                                                                            |
 | Auto discovery                      | Will automatically match devices against the library and create a setup flow within the integrations page, this occurs at instegration startup and repeats every 24 hours.                                                                                                                                                                                               |
 | Enable battery replaced             | New battery notes will have a battery replaced sensor and butoon. If disabled new devices added to battery notes will have the battery replaced sensor and button disabled. Any battery notes you have previously added you will have to disable/re-enable these sensors manually, which also means you can enable specific sensors of important ones you want to track. |
 | Hide battery low                    | Hide the battery low binary sensor when a battery percentage is available, avoiding duplication on generated dashboards.                                                                                                                                                                                                                                                 |
-| User library                        | If specified then a user library file will be searched prior to the main library, the user library must be in the same format as the library and placed in the same folder (config/.storage/battery_notes). Only really used for dev purposes.                                                                                                                           |
+| User library                        | If specified then a user library file will be searched prior to the main library, the user library must be in the same format as the library and placed in the same folder (config/.storage/battery_notes_plus). Only really used for dev purposes.                                                                                                                           |
 
 ## Battery threshold groups and bulk updates
 
-The Battery Notes integration options also provide **Manage threshold groups**
+The Battery Notes Plus integration options also provide **Manage threshold groups**
 and **Bulk update battery thresholds**:
 
 - Create a named group with low-battery and battery-increase thresholds, then
@@ -36,9 +36,9 @@ and **Bulk update battery thresholds**:
 
 To analyse issues on your installation it might be helpful to enable debug logging.
 
-You can enable debug logging by going to the Battery Notes integration page. You can use the button below.
+You can enable debug logging by going to the Battery Notes Plus integration page. You can use the button below.
 
-[![Open your Home Assistant instance and show Battery Notes.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integration/?domain=battery_notes)
+[![Open your Home Assistant instance and show Battery Notes Plus.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integration/?domain=battery_notes_plus)
 
 Next click `Enable debug logging`
 
@@ -50,5 +50,5 @@ Add the following to configuration.yaml:
     logger:
       default: warning
       logs:
-        custom_components.battery_notes: debug
+        custom_components.battery_notes_plus: debug
 ```

@@ -1,13 +1,13 @@
 [project]
-site_url = "https://andrew-codechimp.github.io/HA-Battery-Notes"
-site_name = "Battery Notes for Home Assistant"
+site_url = "https://mythico007.github.io/HA-Battery-Notes-Plus"
+site_name = "Battery Notes Plus for Home Assistant"
 # site_description = "Your project description"
 site_author = "Andrew Jackson"
 
 copyright = "Copyright &copy; 2026 Andrew Jackson (CodeChimp)"
 
-repo_url = "https://github.com/andrew-codechimp/HA-Battery-Notes"
-repo_name = "andrew-codechimp/HA-Battery-Notes"
+repo_url = "https://github.com/mythico007/HA-Battery-Notes-Plus"
+repo_name = "mythico007/HA-Battery-Notes-Plus"
 edit_uri = "edit/main/docs/"
 
 nav = [

@@ -1,9 +1,9 @@
-"""Tests for Battery Notes registry helpers."""
+"""Tests for Battery Notes Plus registry helpers."""
 
 from types import MappingProxyType
 
 import pytest
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_BATTERY_QUANTITY,
     CONF_BATTERY_TYPE,
@@ -111,7 +111,7 @@ async def test_remove_entry_unhides_source_batteries(
     hidden_batteries: dict[str, er.RegistryEntry],
     selection: str,
 ) -> None:
-    """Test removal preserves entities hidden before Battery Notes was set up."""
+    """Test removal preserves entities hidden before Battery Notes Plus was set up."""
     device_id = hidden_batteries["battery"].device_id
     source_data = {
         "device": {CONF_DEVICE_ID: device_id},

@@ -1,17 +1,17 @@
-"""Tests for loading and saving Battery Notes storage."""
+"""Tests for loading and saving Battery Notes Plus storage."""
 
 from datetime import datetime, timedelta
 from typing import Any, NamedTuple
 
 import pytest
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.const import (
     CONF_SOURCE_ENTITY_ID,
     DOMAIN,
     LAST_REPLACED,
     LAST_REPORTED_LEVEL,
     SERVICE_BATTERY_REPLACED,
 )
-from custom_components.battery_notes.store import (
+from custom_components.battery_notes_plus.store import (
     REPORTED_SAVE_DELAY,
     SAVE_DELAY,
     STORAGE_KEY,

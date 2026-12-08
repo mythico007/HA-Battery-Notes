@@ -7,7 +7,7 @@ Read when adding or changing actions, replacement buttons, targeting, event payl
 ## Actions and responses
 
 The public actions are `set_battery_replaced`, `check_battery_last_replaced`,
-`check_battery_last_reported`, and `check_battery_low` under `battery_notes`.
+`check_battery_last_reported`, and `check_battery_low` under `battery_notes_plus`.
 
 - Replacement requires `device_id` or `source_entity_id`. Entity targeting takes
   precedence; device targeting prefers a device note over entity notes sharing

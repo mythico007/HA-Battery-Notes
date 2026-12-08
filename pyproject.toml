@@ -1,7 +1,7 @@
 [project]
-name = "ha-battery-notes"
+name = "ha-battery-notes-plus"
 version = "0.0.0"
-description = "HA-Battery-Notes - A Home Assistant integration to provide battery notes of devices"
+description = "HA-Battery-Notes-Plus - A Home Assistant integration to provide battery notes of devices"
 authors = [{ email = "Andrew Jackson <andrew@codechimp.org>" }]
 maintainers = [{ email = "Andrew Jackson <andrew@codechimp.org>" }]
 
@@ -19,11 +19,11 @@ requires-python = "==3.14.5"
 dependencies = [] # Use dev for all dependencies
 
 [project.urls]
-documentation = "https://github.com/andrew-codechimp/HA-Battery-Notes"
-homepage = "https://github.com/andrew-codechimp/HA-Battery-Notes"
-repository = "https://github.com/andrew-codechimp/HA-Battery-Notes"
-"Bug Tracker" = "https://github.com/andrew-codechimp/HA-Battery-Notes/issues"
-Changelog = "https://github.com/andrew-codechimp/HA-Battery-Notes/releases"
+documentation = "https://github.com/mythico007/HA-Battery-Notes-Plus"
+homepage = "https://github.com/mythico007/HA-Battery-Notes-Plus"
+repository = "https://github.com/mythico007/HA-Battery-Notes-Plus"
+"Bug Tracker" = "https://github.com/mythico007/HA-Battery-Notes-Plus/issues"
+Changelog = "https://github.com/mythico007/HA-Battery-Notes-Plus/releases"
 
 [dependency-groups]
 dev = [
@@ -50,7 +50,7 @@ asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 target-version = "py313"
-src = ["custom_components/battery_notes"]
+src = ["custom_components/battery_notes_plus"]
 
 [tool.ruff.format]
 docstring-code-format = true

@@ -1,10 +1,10 @@
-"""Tests for the Battery Notes config and options flows."""
+"""Tests for the Battery Notes Plus config and options flows."""
 
 from types import MappingProxyType
 
 import pytest
-from custom_components.battery_notes.config_flow import calc_config_attributes
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.config_flow import calc_config_attributes
+from custom_components.battery_notes_plus.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_AUTO_REPLACE_BATTERY,
     CONF_BATTERY_LOW_THRESHOLD,
@@ -57,14 +57,14 @@ async def test_user_flow(hass: HomeAssistant) -> None:
     assert result["errors"] is None
     assert result["data_schema"] is None
     assert result["description_placeholders"] == {
-        "documentation_url": "https://andrew-codechimp.github.io/HA-Battery-Notes/"
+        "documentation_url": "https://mythico007.github.io/HA-Battery-Notes-Plus/"
     }
 
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == "Battery Notes"
+    assert result["title"] == "Battery Notes Plus"
     assert result["data"] == {}
     assert result["options"] == {
         CONF_SHOW_ALL_DEVICES: False,
@@ -84,9 +84,9 @@ async def test_user_flow(hass: HomeAssistant) -> None:
 
 async def test_user_already_configured(hass: HomeAssistant) -> None:
     """Test an existing entry prevents a second user flow."""
-    MockConfigEntry(domain=DOMAIN, title="Renamed Battery Notes", data={}).add_to_hass(
-        hass
-    )
+    MockConfigEntry(
+        domain=DOMAIN, title="Renamed Battery Notes Plus", data={}
+    ).add_to_hass(hass)
 
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_USER}
@@ -207,7 +207,7 @@ async def test_options(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == options
     assert mock_config_entry.options == options
-    assert mock_config_entry.title == "Battery Notes"
+    assert mock_config_entry.title == "Battery Notes Plus"
     assert mock_config_entry.data == {}
 
 
@@ -373,7 +373,7 @@ async def test_delete_threshold_group_clears_note_assignments(
     }
 
 
-async def test_bulk_update_selected_battery_notes(
+async def test_bulk_update_selected_battery_notes_plus(
     hass: HomeAssistant, mock_config_entry: MockConfigEntry
 ) -> None:
     """Test bulk update changes selected notes only and supports group assignment."""

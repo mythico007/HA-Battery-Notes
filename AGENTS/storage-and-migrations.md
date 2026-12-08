@@ -7,8 +7,8 @@ Read when changing persisted history, save scheduling, config versions, repairs,
 ## Persistence, migrations, and HA compatibility
 
 Configuration and battery history are separate. `store.py` uses HA `Store` with
-the key `battery_notes.storage`; library files live in the HA configuration
-directory under `.storage/battery_notes/`.
+the key `battery_notes_plus.storage`; library files live in the HA configuration
+directory under `.storage/battery_notes_plus/`.
 
 - History is keyed by source entity ID for entity notes, and device ID for device
   notes. It holds last-replaced, last-reported, and last-reported-level data.

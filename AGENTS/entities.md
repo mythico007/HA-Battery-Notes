@@ -24,7 +24,7 @@ Read when adding entities or changing source selection, device association, uniq
   It attaches entities to existing source devices and supports standalone
   entities. Its `available` property combines coordinator and entity availability.
 - Let HA generate entity IDs from the user's format; do not assign `entity_id`.
-  Set the required description field `object_id_base` to the English Battery Notes
+  Set the required description field `object_id_base` to the English Battery Notes Plus
   component, such as `battery_plus` or `battery_plus_low`. The base
   `suggested_object_id` uses this field independently of `key`, `translation_key`,
   and `unique_id_suffix`. Display names remain translated.

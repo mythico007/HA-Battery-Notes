@@ -30,7 +30,7 @@ See how to use this entity in the [community contributions](./community.md)
 
 ### Adding a battery percentage
 
-If your device does not have a battery percentage but does have a battery voltage or other indicative sensor you can create a template to add a calculated percentage. Battery Notes will create the Battery+ sensor from this. More details [here](index.md#battery-percentage-template)
+If your device does not have a battery percentage but does have a battery voltage or other indicative sensor you can create a template to add a calculated percentage. Battery Notes Plus will create the Battery+ sensor from this. More details [here](index.md#battery-percentage-template)
 
 ## Battery Type
 

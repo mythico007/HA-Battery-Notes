@@ -9,13 +9,16 @@ from unittest.mock import MagicMock, PropertyMock, call, patch
 
 import aiohttp
 import pytest
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.const import (
     DEFAULT_LIBRARY_URL,
     FALLBACK_LIBRARY_URL,
 )
-from custom_components.battery_notes.coordinator import MY_KEY, BatteryNotesDomainConfig
-from custom_components.battery_notes.library import DATA_LIBRARY, Library
-from custom_components.battery_notes.library_updater import (
+from custom_components.battery_notes_plus.coordinator import (
+    MY_KEY,
+    BatteryNotesDomainConfig,
+)
+from custom_components.battery_notes_plus.library import DATA_LIBRARY, Library
+from custom_components.battery_notes_plus.library_updater import (
     HEADERS,
     LibraryUpdater,
     LibraryUpdaterClient,
@@ -40,7 +43,7 @@ from homeassistant.util import dt as dt_util
 def mock_library_client() -> Generator[MagicMock]:
     """Mock the downloader using the Mealie client fixture pattern."""
     with patch(
-        "custom_components.battery_notes.library_updater.LibraryUpdaterClient",
+        "custom_components.battery_notes_plus.library_updater.LibraryUpdaterClient",
         autospec=True,
     ) as mock_client:
         client = mock_client.return_value
@@ -83,7 +86,9 @@ async def test_download_library(
             True: [call(DEFAULT_LIBRARY_URL), call(FALLBACK_LIBRARY_URL)],
         }[fallback]
     )
-    library_path = Path(hass.config.path(STORAGE_DIR, "battery_notes", "library.json"))
+    library_path = Path(
+        hass.config.path(STORAGE_DIR, "battery_notes_plus", "library.json")
+    )
     assert await hass.async_add_executor_job(library_path.read_text) == content
     assert hass.data[MY_KEY].library_last_update == dt_util.utcnow()
     library = Library(hass)
@@ -101,7 +106,9 @@ async def test_download_without_domain_config(
 
     await updater.get_library_updates(startup=True)
 
-    library_path = Path(hass.config.path(STORAGE_DIR, "battery_notes", "library.json"))
+    library_path = Path(
+        hass.config.path(STORAGE_DIR, "battery_notes_plus", "library.json")
+    )
     assert await hass.async_add_executor_job(library_path.read_text) == load_fixture(
         "library.json"
     )
@@ -136,7 +143,9 @@ async def test_download_failure(
     ]
     assert caplog.text.count("Unable to update library") == int(not startup)
     assert hass.data[MY_KEY].library_last_update == last_update
-    library_path = Path(hass.config.path(STORAGE_DIR, "battery_notes", "library.json"))
+    library_path = Path(
+        hass.config.path(STORAGE_DIR, "battery_notes_plus", "library.json")
+    )
     assert await hass.async_add_executor_job(library_path.read_text) == load_fixture(
         "library.json"
     )
@@ -170,7 +179,9 @@ async def test_invalid_download(
 
     assert "Library file is invalid" in caplog.text
     assert hass.data[MY_KEY].library_last_update == last_update
-    library_path = Path(hass.config.path(STORAGE_DIR, "battery_notes", "library.json"))
+    library_path = Path(
+        hass.config.path(STORAGE_DIR, "battery_notes_plus", "library.json")
+    )
     assert await hass.async_add_executor_job(library_path.read_text) == load_fixture(
         "library.json"
     )
@@ -180,8 +191,12 @@ async def test_copy_schema(hass: HomeAssistant, updater: LibraryUpdater) -> None
     """Test schema copying creates storage directories and preserves its content."""
     await updater.copy_schema()
 
-    source = Path(__file__).parents[1] / "custom_components/battery_notes/schema.json"
-    destination = Path(hass.config.path(STORAGE_DIR, "battery_notes", "schema.json"))
+    source = (
+        Path(__file__).parents[1] / "custom_components/battery_notes_plus/schema.json"
+    )
+    destination = Path(
+        hass.config.path(STORAGE_DIR, "battery_notes_plus", "schema.json")
+    )
     assert await hass.async_add_executor_job(
         destination.read_bytes
     ) == await hass.async_add_executor_job(source.read_bytes)
@@ -246,7 +261,7 @@ async def test_daily_update(
     library = Library(hass)
     hass.data[DATA_LIBRARY] = library
     with patch(
-        "custom_components.battery_notes.library_updater.DiscoveryManager",
+        "custom_components.battery_notes_plus.library_updater.DiscoveryManager",
         autospec=True,
     ) as manager:
         unsubscribe = updater.async_start_daily_update()

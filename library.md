@@ -2,7 +2,7 @@
 
 This file is auto generated, do not modify
 
-Request new devices to be added to the library [here](https://github.com/andrew-codechimp/HA-Battery-Notes/issues/new?template=new_device_request.yaml&title=%5BDevice%5D%3A+)
+Request new devices to be added to the library [here](https://github.com/mythico007/HA-Battery-Notes-Plus/issues/new?template=new_device_request.yaml&title=%5BDevice%5D%3A+)
 
 |                  Manufacturer                  |                                            Model                                             |       Battery Type       |                                 Model ID (optional)                                  |
 |------------------------------------------------|----------------------------------------------------------------------------------------------|--------------------------|--------------------------------------------------------------------------------------|

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        To learn more about adding a new language see [here](https://andrew-codechimp.github.io/HA-Battery-Notes/translations)
+        To learn more about adding a new language see [here](https://mythico007.github.io/HA-Battery-Notes-Plus/translations)
 
   - type: input
     id: language

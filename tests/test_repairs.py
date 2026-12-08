@@ -1,23 +1,23 @@
-"""Tests for Battery Notes repairs."""
+"""Tests for Battery Notes Plus repairs."""
 
 from collections.abc import Generator
 from datetime import UTC, datetime
 from unittest.mock import patch
 
 import pytest
-from custom_components.battery_notes.common import (
+from custom_components.battery_notes_plus.common import (
     composite_device_issue_id,
     missing_device_issue_id,
 )
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.const import (
     CONF_SOURCE_ENTITY_ID,
     DOMAIN,
     LAST_REPLACED,
     LAST_REPORTED,
     LAST_REPORTED_LEVEL,
 )
-from custom_components.battery_notes.repairs import CompositeDeviceIdRepairFlow
-from custom_components.battery_notes.store import async_get_registry
+from custom_components.battery_notes_plus.repairs import CompositeDeviceIdRepairFlow
+from custom_components.battery_notes_plus.store import async_get_registry
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.components.repairs import DOMAIN as REPAIRS_DOMAIN

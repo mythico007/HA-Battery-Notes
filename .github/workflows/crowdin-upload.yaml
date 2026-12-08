@@ -3,7 +3,7 @@ name: Crowdin upload
 on:
   push:
     paths:
-      - "custom_components/battery_notes/translations/en.json"
+      - "custom_components/battery_notes_plus/translations/en.json"
     branches:
       - "main"
   workflow_dispatch:

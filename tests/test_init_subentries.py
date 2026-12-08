@@ -8,8 +8,8 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
-from custom_components.battery_notes.common import missing_device_issue_id
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.common import missing_device_issue_id
+from custom_components.battery_notes_plus.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_BATTERY_INCREASE_THRESHOLD,
     CONF_BATTERY_LOW_TEMPLATE,
@@ -26,7 +26,7 @@ from custom_components.battery_notes.const import (
     DOMAIN,
     SUBENTRY_BATTERY_NOTE,
 )
-from custom_components.battery_notes.store import (
+from custom_components.battery_notes_plus.store import (
     DATA_REGISTRY,
     STORAGE_KEY,
 )
@@ -599,7 +599,7 @@ async def test_link_retry_source_still_missing(
     with (
         patch.object(hass.config_entries, "async_reload") as reload_entry,
         patch(
-            "custom_components.battery_notes.coordinator.ir.async_create_issue",
+            "custom_components.battery_notes_plus.coordinator.ir.async_create_issue",
             wraps=ir.async_create_issue,
         ) as create_issue,
     ):
@@ -762,7 +762,7 @@ async def test_link_retry_cancelled_on_unload(
     with (
         patch.object(hass.config_entries, "async_reload") as reload_entry,
         patch(
-            "custom_components.battery_notes.coordinator.ir.async_create_issue",
+            "custom_components.battery_notes_plus.coordinator.ir.async_create_issue",
             wraps=ir.async_create_issue,
         ) as create_issue,
     ):
@@ -865,7 +865,7 @@ async def test_template_startup_cancelled_on_removal(
     with (
         patch.object(hass, "state", CoreState.not_running),
         patch(
-            "custom_components.battery_notes.template_helpers.async_track_template_result",
+            "custom_components.battery_notes_plus.template_helpers.async_track_template_result",
             wraps=async_track_template_result,
         ) as template_tracker,
     ):

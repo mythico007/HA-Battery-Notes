@@ -1,14 +1,14 @@
 <!-- ha-marketplace:exclude-start -->
-# Battery Notes for Home Assistant
+# Battery Notes Plus for Home Assistant
 
 [![GitHub Activity][commits-shield]][commits]
 [![Downloads][download-latest-shield]]()
-[![Installs][marketplace-installs-shield]][hacs-install]
-[![marketplace][marketplacebadge]][marketplace]
 [![License][license-shield]](LICENSE)
 
 <!-- ha-marketplace:exclude-end -->
-Integration to add battery notes to a device or entity, with automatic discovery via a growing [battery library](library.md) for devices.
+**Battery Notes Plus** is an independent fork of [HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes), maintained separately with its own technical domain and update channel.
+
+The integration adds battery notes to a device or entity, with automatic discovery via a growing [battery library](library.md) for devices.
 
 Track the battery type, when the battery was replaced, when a battery is low based on device or global thresholds and also when a battery hasn't been reported for a while.
 
@@ -20,55 +20,51 @@ A battery+ sensor provides useful attributes for easy use in dashboards, the sta
 
 **Notifications and automations**
 
-Battery low, replaced and not reported are all exposed via triggers, events and actions, using these you can create your own automations to generate notifications or other actions, there are some predefined ones in [community](https://andrew-codechimp.github.io/HA-Battery-Notes/community).
+Battery low, replaced and not reported are all exposed via triggers, events and actions, using these you can create your own automations to generate notifications or other actions, there are some predefined ones in [community](https://mythico007.github.io/HA-Battery-Notes-Plus/community).
 
 _Please ⭐ this repo on [GitHub][repository] if you find it useful_
 
-_If you want to show your support please_
+![Battery Notes Plus](https://raw.githubusercontent.com/mythico007/ha-battery-notes-plus/main/docs/assets/screenshot-device.png "Battery Notes Plus")
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png)](https://www.buymeacoffee.com/codechimp)
-
-![Battery Notes](https://raw.githubusercontent.com/andrew-codechimp/ha-battery-notes/main/docs/assets/screenshot-device.png "Battery Notes")
-
-![Discovery](https://raw.githubusercontent.com/andrew-codechimp/ha-battery-notes/main/docs/assets/screenshot-discovery.png "Device Discovery")
+![Discovery](https://raw.githubusercontent.com/mythico007/ha-battery-notes-plus/main/docs/assets/screenshot-discovery.png "Device Discovery")
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=andrew-codechimp&repository=HA-Battery-Notes&category=Integration)
+Add this repository to HACS as a custom integration:
 
-Or search for `Battery Notes` in Marketplace/HACS and download it.
+[![Open your Home Assistant instance and add this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mythico007&repository=HA-Battery-Notes-Plus&category=Integration)
 
 **Restart Home Assistant if using HACS**
 
-Add the Battery Notes integration
+Add the Battery Notes Plus integration
 
-[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=battery_notes)
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=battery_notes_plus)
 
-Or go to Settings -> Devices & Services click "+ Add integration" and search for "Battery Notes"
+Or go to Settings -> Devices & Services click "+ Add integration" and search for "Battery Notes Plus"
 
-This will create the main Battery Notes integration service and discovery will start shortly afterwards, or you can add battery notes manually within the settings/integrations/Battery Notes page by using the Add Battery Note button.
+This will create the main Battery Notes Plus integration service and discovery will start shortly afterwards, or you can add battery notes manually within the settings/integrations/Battery Notes Plus page by using the Add Battery Note button.
 <!-- ha-marketplace:exclude-end -->
 
 ## Docs
 
 To get full use of the integration, read the documentation. It contains community quick starts as well as details on all the actions, events and entities.
 
-[!["Documentation"](https://raw.githubusercontent.com/andrew-codechimp/ha-battery-notes/main/docs/assets/documentation.png)](https://andrew-codechimp.github.io/HA-Battery-Notes/)
+[!["Documentation"](https://raw.githubusercontent.com/mythico007/ha-battery-notes-plus/main/docs/assets/documentation.png)](https://mythico007.github.io/HA-Battery-Notes-Plus/)
 
 ## Contributing to the Battery Library
 
-[!["New Device Request"](https://raw.githubusercontent.com/andrew-codechimp/ha-battery-notes/main/docs/assets/new-device-request.png)](https://github.com/andrew-codechimp/HA-Battery-Notes/issues/new?template=new_device_request.yaml&title=[Device]%3A+)
+[!["New Device Request"](https://raw.githubusercontent.com/mythico007/ha-battery-notes-plus/main/docs/assets/new-device-request.png)](https://github.com/mythico007/HA-Battery-Notes-Plus/issues/new?template=new_device_request.yaml&title=[Device]%3A+)
 
-To add a device definition to the battery library so that it will be automatically configured fill out the above form or see the [docs](https://andrew-codechimp.github.io/HA-Battery-Notes/library) for adding via pull request.
+To add a device definition to the battery library so that it will be automatically configured fill out the above form or see the [docs](https://mythico007.github.io/HA-Battery-Notes-Plus/library) for adding via pull request.
 
 ## Track non-smart batteries
 
-Using my companion integration [Fake Devices](https://github.com/andrew-codechimp/HA-Fake-Devices) you can create a device place holder that you can then attach battery notes to, allowing you to note the battery type required and also the date you replaced them.  Just ensure you have enabled `show all devices` within Battery Notes settings for them to be visible.
+Using the companion integration [Fake Devices](https://github.com/andrew-codechimp/HA-Fake-Devices) you can create a device placeholder and attach battery notes to it, allowing you to record the battery type required and the date it was replaced. Just ensure you have enabled `show all devices` within Battery Notes Plus settings for them to be visible.
 
 ## Translations
 
-To add a new language translation to Battery Notes see [here](https://andrew-codechimp.github.io/HA-Battery-Notes/translations)
+To add a new language translation to Battery Notes Plus see [here](https://mythico007.github.io/HA-Battery-Notes-Plus/translations)
 
 ## Third party library usage
 
@@ -80,6 +76,8 @@ Please credit the use of this library, it takes a lot of effort to maintain this
 
 ## Acknowledgements
 
+A large part of this project is based on the excellent upstream [HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) integration.
+
 A lot of the inspiration for this integration came from the excellent [PowerCalc by bramstroker](https://github.com/bramstroker/homeassistant-powercalc), without adapting code from PowerCalc I'd never have worked out how to add additional sensors to a device.
 
 Huge thanks to @bmos for creating the issue form & automations for adding new devices.
@@ -88,18 +86,11 @@ Thanks to everyone who has submitted devices to the library.
 
 <!---->
 
-[battery_notes]: https://github.com/andrew-codechimp/HA-Battery-Notes
-[commits-shield]: https://img.shields.io/github/commit-activity/y/andrew-codechimp/HA-Battery-Notes.svg?style=for-the-badge
-[commits]: https://github.com/andrew-codechimp/HA-Battery-Notes/commits/main
-[marketplace]: https://home-assistant.io/integrations/marketplace
-[marketplacebadge]: https://img.shields.io/badge/Marketplace-Default-41BDF5.svg?style=for-the-badge
+[battery_notes_plus]: https://github.com/mythico007/HA-Battery-Notes-Plus
+[commits-shield]: https://img.shields.io/github/commit-activity/y/mythico007/HA-Battery-Notes-Plus.svg?style=for-the-badge
+[commits]: https://github.com/mythico007/HA-Battery-Notes-Plus/commits/main
 [exampleimg]: example.png
-[forum-shield]: https://img.shields.io/badge/community-forum-brightgreen.svg?style=for-the-badge
-[forum]: https://community.home-assistant.io/t/custom-component-battery-notes/613821
-[license-shield]: https://img.shields.io/github/license/andrew-codechimp/HA-Battery-Notes.svg?style=for-the-badge
-[download-latest-shield]: https://img.shields.io/github/downloads/andrew-codechimp/ha-battery-notes/latest/total?style=for-the-badge
-[repository]: https://github.com/andrew-codechimp/HA-Battery-Notes
-[marketplace-installs-shield]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.battery_notes.total&style=for-the-badge&label=Marketplace%20installs
-[marketplace-install]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=andrew-codechimp&repository=battery_notes&category=integration
-
-[hacs-install]: https://my.home-assistant.io/redirect/hacs_repository/?owner=andrew-codechimp&repository=HA-Battery-Notes&category=Integration
+[license-shield]: https://img.shields.io/github/license/mythico007/HA-Battery-Notes-Plus.svg?style=for-the-badge
+[download-latest-shield]: https://img.shields.io/github/downloads/mythico007/ha-battery-notes-plus/latest/total?style=for-the-badge
+[repository]: https://github.com/mythico007/HA-Battery-Notes-Plus
+[hacs-install]: https://my.home-assistant.io/redirect/hacs_repository/?owner=mythico007&repository=HA-Battery-Notes-Plus&category=Integration

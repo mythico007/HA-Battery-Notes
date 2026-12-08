@@ -1,10 +1,10 @@
-"""Tests for the Battery Notes button platform."""
+"""Tests for the Battery Notes Plus button platform."""
 
 from dataclasses import replace
 from unittest.mock import patch
 
 import pytest
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus.const import (
     ATTR_AREA_NAME,
     ATTR_BATTERY_LAST_REPLACED,
     ATTR_BATTERY_QUANTITY,
@@ -58,7 +58,7 @@ async def test_entities(
     snapshot: SnapshotAssertion,
 ) -> None:
     """Test the button state, metadata, and source association."""
-    with patch("custom_components.battery_notes.PLATFORMS", [Platform.BUTTON]):
+    with patch("custom_components.battery_notes_plus.PLATFORMS", [Platform.BUTTON]):
         await setup_integration(hass, battery_note_config_entry)
 
     assert battery_note_config_entry.state is ConfigEntryState.LOADED
@@ -85,7 +85,7 @@ async def test_disabled_by_default(
     entity_registry: er.EntityRegistry,
 ) -> None:
     """Test disabling replacement tracking leaves the button disabled in the registry."""
-    with patch("custom_components.battery_notes.PLATFORMS", [Platform.BUTTON]):
+    with patch("custom_components.battery_notes_plus.PLATFORMS", [Platform.BUTTON]):
         await setup_integration(hass, battery_note_config_entry)
 
     entity_id = entity_registry.async_get_entity_id(
@@ -110,7 +110,7 @@ async def test_orphaned_note(
     device_registry.async_remove_device(battery_note_device.id)
     await hass.async_block_till_done()
 
-    with patch("custom_components.battery_notes.PLATFORMS", [Platform.BUTTON]):
+    with patch("custom_components.battery_notes_plus.PLATFORMS", [Platform.BUTTON]):
         await setup_integration(hass, battery_note_config_entry)
 
     assert battery_note_config_entry.state is ConfigEntryState.LOADED
@@ -134,7 +134,7 @@ async def test_other_subentry_type(
         options=battery_note_config_entry.options,
         subentries_data=[other_subentry.as_dict()],
     )
-    with patch("custom_components.battery_notes.PLATFORMS", [Platform.BUTTON]):
+    with patch("custom_components.battery_notes_plus.PLATFORMS", [Platform.BUTTON]):
         await setup_integration(hass, entry)
 
     assert entry.state is ConfigEntryState.LOADED

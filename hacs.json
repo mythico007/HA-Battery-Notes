@@ -1,6 +1,6 @@
 {
-    "name": "Battery Notes",
-    "filename": "battery_notes.zip",
+    "name": "Battery Notes Plus",
+    "filename": "battery_notes_plus.zip",
     "hide_default_branch": true,
     "homeassistant": "2026.10.0",
     "zip_release": true

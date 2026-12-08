@@ -6,7 +6,7 @@ Read when locating an implementation or changing configuration flows, options, r
 
 ## Repository map
 
-Paths below are relative to `custom_components/battery_notes/` unless specified.
+Paths below are relative to `custom_components/battery_notes_plus/` unless specified.
 
 | File | Responsibility |
 | --- | --- |
@@ -27,7 +27,7 @@ Paths below are relative to `custom_components/battery_notes/` unless specified.
 | `common.py` | Registry helpers, unhiding sources, composite-device compatibility, repair issue IDs |
 | `repairs.py` | Missing-source removal and composite-device reassociation flows |
 | `template_helpers.py` | Shared template tracking, startup, cleanup, and self-reference protection |
-| `template_sources.py` | Jinja-aware `battery_notes_source_entity(...)` call parsing, typed source selectors, device-scoped resolution, and registry/metadata listeners |
+| `template_sources.py` | Jinja-aware `battery_notes_plus_source_entity(...)` call parsing, typed source selectors, device-scoped resolution, and registry/metadata listeners |
 | `filters.py` | Low-outlier filtering of battery reports |
 | `diagnostics.py` | Config entry, per-note runtime, source metadata, and library-match diagnostics |
 | `translations/en.json` / `icons.json` | English UI strings / entity and action icons |
@@ -65,27 +65,27 @@ creates coordinators, forwards platforms, installs the update listener, and
 schedules library updates/discovery. Register new actions in
 `services.async_setup_services`, not separately for every subentry.
 
-`battery_notes.battery_was_replaced` listens to the existing replacement event from
+`battery_notes_plus.battery_was_replaced` listens to the existing replacement event from
 buttons and actions and exposes the unchanged event fields as top-level members
 of `trigger`. All battery event triggers apply to all notes and reject `target`
 configuration.
 
-`battery_notes.battery_has_increased` listens to the
+`battery_notes_plus.battery_has_increased` listens to the
 existing increased event. The coordinator owns numeric increase thresholds and
 binary/template recovery detection. The trigger preserves the event payload,
 has no options, and does not update the replacement date.
 
-`battery_notes.battery_became_low` forwards threshold
+`battery_notes_plus.battery_became_low` forwards threshold
 events only when `battery_low` is true. Its required `options.event_types` filter accepts
 `low_state_transitions`, `reminders`, or `all` (default) to select transitions,
 reminders raised by `check_battery_low`, or both. It preserves the existing
 threshold event payload.
 
-`battery_notes.battery_no_longer_low` forwards threshold
+`battery_notes_plus.battery_no_longer_low` forwards threshold
 events only when `battery_low` is false. It has no reminder option and preserves
 the threshold event payload.
 
-`battery_notes.battery_was_not_reported` and `battery_notes.battery_was_not_replaced`
+`battery_notes_plus.battery_was_not_reported` and `battery_notes_plus.battery_was_not_replaced`
 listen to events raised by `check_battery_last_reported` and
 `check_battery_last_replaced`, respectively. They expose
 the unchanged event fields. The check actions own the day limits and scheduling;

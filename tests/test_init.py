@@ -1,4 +1,4 @@
-"""Tests for loading and unloading the Battery Notes integration."""
+"""Tests for loading and unloading the Battery Notes Plus integration."""
 
 from collections.abc import Generator
 from copy import deepcopy
@@ -6,8 +6,8 @@ from datetime import timedelta
 from unittest.mock import MagicMock, patch
 
 import pytest
-from custom_components.battery_notes import DISCOVERY_DELAY
-from custom_components.battery_notes.const import (
+from custom_components.battery_notes_plus import DISCOVERY_DELAY
+from custom_components.battery_notes_plus.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_AUTO_REPLACE_BATTERY,
     CONF_DEFAULT_BATTERY_INCREASE_THRESHOLD,
@@ -21,9 +21,9 @@ from custom_components.battery_notes.const import (
     CONF_USER_LIBRARY,
     DOMAIN,
 )
-from custom_components.battery_notes.coordinator import MY_KEY
-from custom_components.battery_notes.library import DATA_LIBRARY, Library
-from custom_components.battery_notes.store import (
+from custom_components.battery_notes_plus.coordinator import MY_KEY
+from custom_components.battery_notes_plus.library import DATA_LIBRARY, Library
+from custom_components.battery_notes_plus.store import (
     BatteryNotesStorage,
     async_get_registry,
 )
@@ -63,7 +63,7 @@ async def test_unsupported_ha_version(
     hass: HomeAssistant, caplog: pytest.LogCaptureFixture
 ) -> None:
     """Test setup rejects Home Assistant versions below 2026.10."""
-    with patch("custom_components.battery_notes.HA_VERSION", "2026.9.4"):
+    with patch("custom_components.battery_notes_plus.HA_VERSION", "2026.9.4"):
         assert not await async_setup_component(hass, DOMAIN, {})
 
     assert "requires at least Home Assistant version 2026.10.0" in caplog.text
@@ -73,7 +73,7 @@ async def test_unsupported_ha_version(
 def mock_discovery_manager() -> Generator[MagicMock]:
     """Observe when setup starts discovery."""
     with patch(
-        "custom_components.battery_notes.DiscoveryManager", autospec=True
+        "custom_components.battery_notes_plus.DiscoveryManager", autospec=True
     ) as manager:
         yield manager.return_value
 

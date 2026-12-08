@@ -2,11 +2,11 @@
 
 ## Does a device have to be in the library?
 
-No, you can always add a device manually by going to Settings -> Devices & Services -> Battery Notes screen add a new device where you can enter the battery details manually.
+No, you can always add a device manually by going to Settings -> Devices & Services -> Battery Notes Plus screen add a new device where you can enter the battery details manually.
 
 ## Why is my device not being discovered?
 
-It could be missing from the [library](https://github.com/andrew-codechimp/HA-Battery-Notes/blob/main/library.md) or does not exactly match the name that your integration has. ZHA and Z2M for example have different manufacturers/models for the same device, you can still add it manually or contribute to the library.
+It could be missing from the [library](https://github.com/mythico007/HA-Battery-Notes-Plus/blob/main/library.md) or does not exactly match the name that your integration has. ZHA and Z2M for example have different manufacturers/models for the same device, you can still add it manually or contribute to the library.
 
 ## When is the library updated?
 
@@ -15,17 +15,17 @@ It will pull the latest devices that have been merged into the main branch, if y
 
 ## Why do I get two battery devices on the maintenance dashboard?
 
-The maintenance dashboard shows tiles for each battery on a device. The Battery+ sensor created by Battery Notes mirrors the original battery but adds lots of attributes and event monitoring to enable the features of Battery Notes to work properly.
+The maintenance dashboard shows tiles for each battery on a device. The Battery+ sensor created by Battery Notes Plus mirrors the original battery but adds lots of attributes and event monitoring to enable the features of Battery Notes Plus to work properly.
 
-If you don't want two batteries showing up you can hide the original battery automatically by going into Settings -> Devices & Services -> Battery Notes, click on the cog for Battery Notes and turn on Hide Battery.
+If you don't want two batteries showing up you can hide the original battery automatically by going into Settings -> Devices & Services -> Battery Notes Plus, click on the cog for Battery Notes Plus and turn on Hide Battery.
 
 ## How do I remove a battery note on a device?
 
-Go into the Settings -> Devices & Services -> Battery Notes, use the menu on the right of a device and select Delete, this will only delete the battery note, not the whole device.
+Go into the Settings -> Devices & Services -> Battery Notes Plus, use the menu on the right of a device and select Delete, this will only delete the battery note, not the whole device.
 
 ## Can I edit a battery note?
 
-Go into Settings -> Devices & Services -> Battery Notes and click Configure on the device you want to edit.
+Go into Settings -> Devices & Services -> Battery Notes Plus and click Configure on the device you want to edit.
 
 ## What is the note field used for?
 
@@ -34,11 +34,11 @@ The field appears as a note attribute on Battery Type, Battery Plus and Battery 
 
 ## Why am I only able to see some of my devices when adding manually?
 
-By default Battery Notes filters the device list to only devices with a battery, if you want to add a battery note to a random device then you can disable this filtering by turning on the Show all devices configuration setting.
+By default Battery Notes Plus filters the device list to only devices with a battery, if you want to add a battery note to a random device then you can disable this filtering by turning on the Show all devices configuration setting.
 
 ## Can I add a battery note to non smart devices?
 
-Not directly, but I have created a small integration called [Fake Devices](https://github.com/andrew-codechimp/HA-Fake-Devices) which allows you to create a device that you can add a battery note to. Ensure you have disabled the filtering to devices with batteries to see them.
+Not directly, but I have created a small integration called [Fake Devices](https://github.com/mythico007/HA-Fake-Devices) which allows you to create a device that you can add a battery note to. Ensure you have disabled the filtering to devices with batteries to see them.
 
 ## I only want to add notes to a few devices, can I disable auto discovery?
 
@@ -46,7 +46,7 @@ If you want to disable this functionality you can turn off auto discovery in the
 
 ## I don't want to track battery replacement, can I disable this?
 
-Yes, you can turn off enable replaced within configuration settings. _new_ devices added to battery notes will have the battery replaced sensor and button disabled. Any devices you have previously added to Battery Notes you will have to disable/enable these sensors manually, which also means you can just enable specific sensors of important ones you want to track.
+Yes, you can turn off enable replaced within configuration settings. _new_ devices added to battery notes will have the battery replaced sensor and button disabled. Any devices you have previously added to Battery Notes Plus you will have to disable/enable these sensors manually, which also means you can just enable specific sensors of important ones you want to track.
 
 ## My device doesn't show a Battery+ sensor
 
@@ -54,7 +54,7 @@ This is usually because the device does not have a battery percentage, you can c
 
 ## My device is not picking up the proper battery percentage for Battery+
 
-If your device has a different percentage, perhaps a max charge indicator Battery Notes cannot identify the correct battery percentage to monitor. You can either hide the entity you want Battery+ to ignore or you can remove the Battery Notes device, then re-add as an Entity Association Type manually and choose the correct battery percentage to monitor.
+If your device has a different percentage, perhaps a max charge indicator Battery Notes Plus cannot identify the correct battery percentage to monitor. You can either hide the entity you want Battery+ to ignore or you can remove the Battery Notes Plus device, then re-add as an Entity Association Type manually and choose the correct battery percentage to monitor.
 
 ## How do I create a battery percentage template?
 
@@ -99,7 +99,7 @@ Once you have got your template correct you can copy/paste it into the battery n
 
 ## How do I create a battery percentage that decreases over time?
 
-This one is useful for a [fake device](https://github.com/andrew-codechimp/HA-Fake-Devices) that does not have a battery percentage.
+This one is useful for a [fake device](https://github.com/mythico007/HA-Fake-Devices) that does not have a battery percentage.
 
 You can use the battery last replaced date as a calculation point to create a percentage that decreases over time, resetting when you press the Battery Replaced button.
 
@@ -119,9 +119,9 @@ The example uses 180 days, but change that to what you want.
 
 ## My Shelly device is not showing a Battery+?
 
-Some sleeping Shelly devices register their battery sensor without a unit of measurement. Battery Notes also checks the sensor's current state for a percentage unit when the registry unit is missing. If the device has not reported yet, wake it and reload Battery Notes after the original battery sensor shows a percentage.
+Some sleeping Shelly devices register their battery sensor without a unit of measurement. Battery Notes Plus also checks the sensor's current state for a percentage unit when the registry unit is missing. If the device has not reported yet, wake it and reload Battery Notes Plus after the original battery sensor shows a percentage.
 
-There seems to have been an issue with the Shelly integration at some point where the battery entity was not created properly and therefore Battery Notes cannot find it. To fix this do the following:
+There seems to have been an issue with the Shelly integration at some point where the battery entity was not created properly and therefore Battery Notes Plus cannot find it. To fix this do the following:
 
 - Remove the battery note from the Shelly device
 - Remove the Shelly device from the Shelly integration
@@ -130,7 +130,7 @@ There seems to have been an issue with the Shelly integration at some point wher
 
 ## Can I track my non-smart devices?
 
-Not directly, but there is a [Fake Devices](https://github.com/andrew-codechimp/HA-Fake-Devices) custom integration which allows you to create devices for things like TV remotes, wall clocks etc. Once you have created a fake device you can add a battery note to it to track the battery type and last replaced.
+Not directly, but there is a [Fake Devices](https://github.com/mythico007/HA-Fake-Devices) custom integration which allows you to create devices for things like TV remotes, wall clocks etc. Once you have created a fake device you can add a battery note to it to track the battery type and last replaced.
 
 ## Why is there no prediction of when my battery will run out?
 
@@ -140,43 +140,43 @@ This has been asked many times, different battery brands, chemistry, usage patte
 
 As new devices can be added at any time and may have different battery types and usage patterns, keeping an accurate count of battery replacements adds no value as there is nothing accurate to compare to.
 
-## Battery Notes is not showing in the integrations list within a device page (new with version 3)?
+## Battery Notes Plus is not showing in the integrations list within a device page (new with version 3)?
 
-The way Battery Notes associate with a device has had to change due to a change within Home Assistant.  
-You will still see your battery note entities within the device page and they work exactly the same, but you will not see Battery Notes listed in the integrations at the top.  
-You can edit a battery note for a device by going into the Battery Notes integration, choosing the device and configuring it there.  
-A Battery Note no longer has entities itself, but you can still see all the entities, grouped by device, by clicking on the xx entities just under the Battery Notes service within the integration page.  
+The way Battery Notes Plus associate with a device has had to change due to a change within Home Assistant.
+You will still see your battery note entities within the device page and they work exactly the same, but you will not see Battery Notes Plus listed in the integrations at the top.
+You can edit a battery note for a device by going into the Battery Notes Plus integration, choosing the device and configuring it there.
+A Battery Note no longer has entities itself, but you can still see all the entities, grouped by device, by clicking on the xx entities just under the Battery Notes Plus service within the integration page.
 
-## Why do I have a battery_notes section in my configuration.yaml?
+## Why do I have a battery_notes_plus section in my configuration.yaml?
 
 This was required prior to version 3, you can safely remove it and and any configuration details within it.  Once you have removed it and saved your configuration ensure you go into developer tools and check your configuration before restarting Home Assistant.
 
 ## How do I install pre-release versions via Marketplace?
 
 Within Home Assistant go to Settings -> Marketplace
-Open Battery Notes integration details page
+Open Battery Notes Plus integration details page
 Using the 3 dots menu, select Include pre-releases
 Marketplace will now prompt to install a newer version if a pre-release is available
 
 ## How do I install pre-release versions via HACS?
 
-Within Home Assistant go to Settings -> Devices & Services -> HACS  
-Select Services  
-Select Battery Notes  
-In the Diagnostics panel select the +1 entity not shown  
-Select Pre-release  
-Select the cog icon  
-Select Enable  
-Select Update and wait for the entity to be enabled  
-Turn on the Pre-release toggle  
+Within Home Assistant go to Settings -> Devices & Services -> HACS
+Select Services
+Select Battery Notes Plus
+In the Diagnostics panel select the +1 entity not shown
+Select Pre-release
+Select the cog icon
+Select Enable
+Select Update and wait for the entity to be enabled
+Turn on the Pre-release toggle
 HACS will now show updates available for pre-releases if there are any
 
-## How do I uninstall Battery Notes?
+## How do I uninstall Battery Notes Plus?
 
-Within Home Assistant go to Settings -> Devices & Services -> Battery Notes  
-Click on the three dots for the top Battery Notes service and select Delete  
-Go to HACS from your sidebar  
-Click on the three dots next to Battery Notes and select Remove  
+Within Home Assistant go to Settings -> Devices & Services -> Battery Notes Plus
+Click on the three dots for the top Battery Notes Plus service and select Delete
+Go to HACS from your sidebar
+Click on the three dots next to Battery Notes Plus and select Remove
 Restart Home Assistant
 
 ## How can I show my support?

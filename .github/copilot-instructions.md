@@ -1,4 +1,4 @@
-# Battery Notes — Copilot instructions
+# Battery Notes Plus — Copilot instructions
 
 Read and follow [AGENTS.md](../AGENTS.md) at the repository root before working
 on this project. It is the main index of shared coding-agent instructions.

@@ -4,7 +4,7 @@
         {
             "label": "Tests: All with Coverage",
             "type": "shell",
-            "command": "uv run --no-sync pytest tests --cov=custom_components.battery_notes --cov-report=term-missing --cov-report=html",
+            "command": "uv run --no-sync pytest tests --cov=custom_components.battery_notes_plus --cov-report=term-missing --cov-report=html",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
@@ -98,7 +98,7 @@
         {
             "label": "MyPy: Type Check",
             "type": "shell",
-            "command": "uv run mypy custom_components/battery_notes/ --check-untyped-defs",
+            "command": "uv run mypy custom_components/battery_notes_plus/ --check-untyped-defs",
             "problemMatcher": {
                 "owner": "mypy",
                 "fileLocation": ["relative", "${workspaceFolder}"],

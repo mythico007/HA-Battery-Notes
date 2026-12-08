@@ -4,9 +4,9 @@ The following events are raised by the integration. These events can be used wit
 
 ## Battery Threshold
 
-`battery_notes_battery_threshold`
+`battery_notes_plus_battery_threshold`
 
-This is fired when a device within Battery Notes has a battery level changed to either below or above the device specific or global threshold.
+This is fired when a device within Battery Notes Plus has a battery level changed to either below or above the device specific or global threshold.
 
 For low battery notifications, the [Battery Low trigger](./triggers.md#battery-low)
 provides a choice of excluding reminders, reminders only,
@@ -17,7 +17,7 @@ You can use this to send notifications in your preferred method.  An example aut
 
 !!! note
 
-    Battery Threshold events are only raised when the device has a Battery+ entity or a [Battery Low Template](./index.md#battery-low-template) is added to the Battery Notes configuration.
+    Battery Threshold events are only raised when the device has a Battery+ entity or a [Battery Low Template](./index.md#battery-low-template) is added to the Battery Notes Plus configuration.
 
 | <div style="width:200px">Attribute</div> | Type       | Description                                                                                                                                                                                                                               |
 | ---------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -47,13 +47,13 @@ description: Battery Low Notification with auto dismiss
 mode: queued
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_threshold
+    event_type: battery_notes_plus_battery_threshold
     event_data:
       battery_low: true
     id: low
     alias: Battery went low
   - trigger: event
-    event_type: battery_notes_battery_threshold
+    event_type: battery_notes_plus_battery_threshold
     event_data:
       battery_low: false
     id: high
@@ -88,7 +88,7 @@ actions:
 
 ## Battery Increased
 
-`battery_notes_battery_increased`
+`battery_notes_plus_battery_increased`
 
 The [Battery Has Increased trigger](./triggers.md#battery-has-increased) listens to this event.
 
@@ -134,10 +134,10 @@ description: Battery Replaced
 mode: queued
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_increased
+    event_type: battery_notes_plus_battery_increased
 conditions: []
 actions:
-  - action: battery_notes.set_battery_replaced
+  - action: battery_notes_plus.set_battery_replaced
     data:
       device_id: "{{ trigger.event.data.device_id }}"
       source_entity_id: "{{ trigger.event.data.source_entity_id }}"
@@ -146,7 +146,7 @@ actions:
 
 ## Battery Not Reported
 
-`battery_notes_battery_not_reported`
+`battery_notes_plus_battery_not_reported`
 
 The [Battery Was Not Reported trigger](./triggers.md#battery-was-not-reported) listens to this event.
 
@@ -182,7 +182,7 @@ mode: queued
 max: 30
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_not_reported
+    event_type: battery_notes_plus_battery_not_reported
 conditions: []
 actions:
   - action: persistent_notification.create
@@ -200,7 +200,7 @@ actions:
 
 ## Battery Replaced
 
-`battery_notes_battery_replaced`
+`battery_notes_plus_battery_replaced`
 
 This is fired when the battery is replaced, either by a button press or the action.
 
@@ -230,7 +230,7 @@ mode: queued
 max: 30
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_replaced
+    event_type: battery_notes_plus_battery_replaced
 conditions: []
 actions:
   - action: persistent_notification.create
@@ -243,7 +243,7 @@ actions:
 
 ## Battery Not Replaced
 
-`battery_notes_battery_not_replaced`
+`battery_notes_plus_battery_not_replaced`
 
 The [Battery Was Not Replaced trigger](./triggers.md#battery-was-not-replaced) listens to this event.
 
@@ -281,7 +281,7 @@ mode: queued
 max: 30
 triggers:
   - trigger: event
-    event_type: battery_notes_battery_not_replaced
+    event_type: battery_notes_plus_battery_not_replaced
 conditions: []
 actions:
   - action: persistent_notification.create

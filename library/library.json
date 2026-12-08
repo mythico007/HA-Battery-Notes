@@ -1343,6 +1343,11 @@
         },
         {
             "manufacturer": "APC",
+            "model": "Back-UPS RS 1200SI",
+            "battery_type": "APCRBC33"
+        },
+        {
+            "manufacturer": "APC",
             "model": "Back-UPS XS 1500M",
             "battery_type": "Rechargeable"
         },

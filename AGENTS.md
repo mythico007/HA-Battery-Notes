@@ -1,6 +1,6 @@
-# Battery Notes — coding agent instructions
+# Battery Notes Plus — coding agent instructions
 
-These instructions apply to this repository. Battery Notes is a Home Assistant
+These instructions apply to this repository. Battery Notes Plus is a Home Assistant
 custom integration, distributed through the Home Assistant Marketplace, that associates 
 battery metadata with existing devices or entities. It provides battery type/quantity, 
 Battery+ percentage sensors, battery-low sensors, replacement timestamps, replacement

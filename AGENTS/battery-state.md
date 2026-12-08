@@ -22,7 +22,7 @@ platform entities observe sources and present the result.
   Keep payload semantics consistent with percentage-source events.
 - Reuse `event_data` and `battery_level_event_data` for identity, metadata, area,
   and threshold fields. Entity areas take precedence over their device's area.
-- `battery_notes_battery_increased` does **not** automatically set the replacement
+- `battery_notes_plus_battery_increased` does **not** automatically set the replacement
   date. Users can connect it to `set_battery_replaced` through an automation.
 - Handle `unknown`, `unavailable`, invalid template output, recovery, and
   `retain_state` consistently. Preserve the previous valid state/history needed
@@ -40,15 +40,15 @@ Use `TemplateTrackingMixin` for template entities, including startup scheduling,
 error handling, listener cleanup, and loop detection. Avoid duplicating that
 machinery in each platform.
 
-Source selectors use `battery_notes_source_entity('sensor', 'voltage', 'V')` inside Jinja
+Source selectors use `battery_notes_plus_source_entity('sensor', 'voltage', 'V')` inside Jinja
 expressions and resolve to an entity ID, for example
-`states(battery_notes_source_entity('sensor', 'voltage', 'V'))`. Calls require two or three
+`states(battery_notes_plus_source_entity('sensor', 'voltage', 'V'))`. Calls require two or three
 positional literal string arguments: domain (`sensor` or `binary_sensor`), device
 class, and optional unit. Variables, expressions, keyword arguments, and unpacked
 arguments are rejected. The function name is case-sensitive; selector fields are
 normalized using `casefold`, with `percentage` aliasing `%` in any case.
 `SourceTemplateResolver` searches the associated device (or the source entity
-itself for a standalone note), excludes disabled/Battery Notes entities, and
+itself for a standalone note), excludes disabled/Battery Notes Plus entities, and
 requires exactly one match. Live units take precedence over registry fallback
 units. Keep source calls in saved configuration. `ParsedTemplate` lexes Jinja once
 to identify call spans and parses each call into a typed selector; quoted strings,

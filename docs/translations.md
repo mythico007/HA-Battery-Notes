@@ -2,14 +2,14 @@
 
 You can help by adding missing translations when you are a native speaker. Or add a complete new language when there is no language file available.
 
-Battery Notes uses Crowdin to make contributing easy.
+Battery Notes Plus uses Crowdin to make contributing easy.
 
 ## Changing or adding to existing language
 
 First register and join the translation project
 
 - If you don’t have a Crowdin account yet, create one at [https://crowdin.com](https://crowdin.com)
-- Go to the [Battery Notes Crowdin project page](https://crowdin.com/project/battery-notes)
+- Go to the [Battery Notes Plus Crowdin project page](https://crowdin.com/project/battery-notes)
 - Click Join.
 
 Next translate a string
@@ -22,8 +22,8 @@ Next translate a string
 
 !!! info
 
-    Battery Notes will automatically pull in latest changes to translations every day and create a Pull Request. After that is reviewed by a maintainer it will be included in the next release of Battery Notes.
+    Battery Notes Plus will automatically pull in latest changes to translations every day and create a Pull Request. After that is reviewed by a maintainer it will be included in the next release of Battery Notes Plus.
 
 ## Adding a new language
 
-Create an [Issue](https://github.com/andrew-codechimp/HA-Battery-Notes/issues/new?template=new_language_request.yaml&title=New+Language) requesting a new language. We will do the necessary work to add the new translation to the integration and Crowdin site, when it's ready for you to contribute we'll comment on the issue you raised.
+Create an [Issue](https://github.com/mythico007/HA-Battery-Notes-Plus/issues/new?template=new_language_request.yaml&title=New+Language) requesting a new language. We will do the necessary work to add the new translation to the integration and Crowdin site, when it's ready for you to contribute we'll comment on the issue you raised.
