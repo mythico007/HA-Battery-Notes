@@ -1,4 +1,4 @@
-## 2407 Devices in library
+## 2409 Devices in library
 
 This file is auto generated, do not modify
 
@@ -1084,6 +1084,7 @@ Request new devices to be added to the library [here](https://github.com/mythico
 |IKEA of Sweden                                  |PRAKTLYSING cellular blind                                                                    |Rechargeable              |                                                                                      |
 |IKEA of Sweden                                  |Remote Control N2                                                                             |2× AAA                    |                                                                                      |
 |IKEA of Sweden                                  |RODRET Dimmer                                                                                 |AAA                       |                                                                                      |
+|IKEA of Sweden                                  |RODRET wireless dimmer                                                                        |AAA                       |                                                                                      |
 |IKEA of Sweden                                  |SOMRIG shortcut button                                                                        |AAA                       |                                                                                      |
 |IKEA of Sweden                                  |SYMFONISK Sound Controller                                                                    |CR2032                    |                                                                                      |
 |IKEA of Sweden                                  |SYMFONISK sound remote gen2                                                                   |2× AAA                    |                                                                                      |
@@ -1308,6 +1309,7 @@ Request new devices to be added to the library [here](https://github.com/mythico
 |Netatmo                                         |Smart Rain Gauge                                                                              |2× AAA                    |                                                                                      |
 |Netatmo                                         |Smart Thermostat                                                                              |3× AAA                    |                                                                                      |
 |Netatmo                                         |Smart Valve                                                                                   |2× AA                     |                                                                                      |
+|Netatmo                                         |Tag                                                                                           |2× AAA                    |                                                                                      |
 |Netatmo                                         |VELUX Sensor                                                                                  |3× AA                     |                                                                                      |
 |Nexia Home Intelligence                         |ZSENS930                                                                                      |2× AAA                    |                                                                                      |
 |Nexturn                                         |Door_Sensor                                                                                   |CR123A                    |                                                                                      |

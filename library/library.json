@@ -6265,6 +6265,11 @@
         },
         {
             "manufacturer": "IKEA of Sweden",
+            "model": "RODRET wireless dimmer",
+            "battery_type": "AAA"
+        },
+        {
+            "manufacturer": "IKEA of Sweden",
             "model": "SOMRIG shortcut button",
             "battery_type": "AAA"
         },
@@ -7546,6 +7551,12 @@
             "manufacturer": "Netatmo",
             "model": "Smart Valve",
             "battery_type": "AA",
+            "battery_quantity": 2
+        },
+        {
+            "manufacturer": "Netatmo",
+            "model": "Tag",
+            "battery_type": "AAA",
             "battery_quantity": 2
         },
         {
