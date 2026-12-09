@@ -69,7 +69,9 @@ The integration will add additional diagnostic entities to your device.
 
 Once you have [installed the integration](https://github.com/mythico007/HA-Battery-Notes-Plus#installation) you will hopefully have some devices discovered and you can follow the Notification to confirm their details and add them, if you don't have devices discovered you can add them manually.
 
-![device discovery](./assets/screenshot-discovery.png)
+![Aqara door discovery](./assets/screenshot-discovery-door.png)
+
+![Aqara motion discovery](./assets/screenshot-discovery-motion.png)
 
 ## To add a battery note manually
 

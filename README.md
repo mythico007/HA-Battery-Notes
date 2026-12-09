@@ -72,7 +72,9 @@ _Please ⭐ this repo on [GitHub][repository] if you find it useful_
 
 ![Battery Notes Plus](https://raw.githubusercontent.com/mythico007/ha-battery-notes-plus/main/docs/assets/screenshot-device.png "Battery Notes Plus")
 
-![Discovery](https://raw.githubusercontent.com/mythico007/ha-battery-notes-plus/main/docs/assets/screenshot-discovery.png "Device Discovery")
+![Aqara door discovery](https://raw.githubusercontent.com/mythico007/ha-battery-notes-plus/main/docs/assets/screenshot-discovery-door.png "Aqara door discovery")
+
+![Aqara motion discovery](https://raw.githubusercontent.com/mythico007/ha-battery-notes-plus/main/docs/assets/screenshot-discovery-motion.png "Aqara motion discovery")
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
