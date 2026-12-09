@@ -19,6 +19,8 @@
       'check_battery_last_replaced',
       'check_battery_last_reported',
       'check_battery_low',
+      'get_battery_replacement_history',
+      'get_battery_shopping_list',
       'set_battery_replaced',
     ]),
   })
@@ -43,6 +45,8 @@
       'check_battery_last_replaced',
       'check_battery_last_reported',
       'check_battery_low',
+      'get_battery_replacement_history',
+      'get_battery_shopping_list',
       'set_battery_replaced',
     ]),
   })

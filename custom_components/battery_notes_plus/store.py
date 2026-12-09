@@ -18,6 +18,7 @@ from .const import (
     DOMAIN,
     LAST_REPLACED,
     LAST_REPORTED,
+    REPLACEMENT_HISTORY,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -25,10 +26,11 @@ _LOGGER = logging.getLogger(__name__)
 DATA_REGISTRY = f"{DOMAIN}_storage"
 STORAGE_KEY = f"{DOMAIN}.storage"
 STORAGE_VERSION_MAJOR = 1
-STORAGE_VERSION_MINOR = 4
+STORAGE_VERSION_MINOR = 5
 SAVE_DELAY = 10
 # Last reported data changes with every battery report, batch it into fewer writes
 REPORTED_SAVE_DELAY = 15 * 60
+MAX_REPLACEMENT_HISTORY = 100
 
 
 @attr.s(slots=True, frozen=True)
@@ -40,6 +42,7 @@ class DeviceEntry:
     battery_last_replaced = attr.ib(type=datetime, default=None)
     battery_last_reported = attr.ib(type=datetime, default=None)
     battery_last_reported_level = attr.ib(type=float, default=None)
+    battery_replacement_history = attr.ib(type=list[dict[str, str]], factory=list)
 
 
 @attr.s(slots=True, frozen=True)
@@ -51,6 +54,7 @@ class EntityEntry:
     battery_last_replaced = attr.ib(type=datetime, default=None)
     battery_last_reported = attr.ib(type=datetime, default=None)
     battery_last_reported_level = attr.ib(type=float, default=None)
+    battery_replacement_history = attr.ib(type=list[dict[str, str]], factory=list)
 
 
 def _known_fields(entry_class: type, data: dict[str, Any]) -> dict[str, Any]:
@@ -60,6 +64,40 @@ def _known_fields(entry_class: type, data: dict[str, Any]) -> dict[str, Any]:
     """
     fields = attr.fields_dict(entry_class)
     return {key: value for key, value in data.items() if key in fields}
+
+
+def _validated_replacement_history(value: Any, source: str) -> list[dict[str, str]]:
+    """Keep well-formed replacement records from persisted storage."""
+    if not isinstance(value, list):
+        _LOGGER.warning("Ignoring invalid battery replacement history for %s", source)
+        return []
+
+    history: list[dict[str, str]] = []
+    for record in value:
+        if not isinstance(record, dict) or not isinstance(
+            record.get("replaced_at"), str
+        ):
+            _LOGGER.warning("Ignoring invalid battery replacement record for %s", source)
+            continue
+
+        replaced_at = record["replaced_at"]
+        try:
+            datetime.fromisoformat(replaced_at)
+        except ValueError:
+            _LOGGER.warning("Ignoring invalid battery replacement record for %s", source)
+            continue
+
+        note = record.get("note")
+        if note is not None and not isinstance(note, str):
+            _LOGGER.warning("Ignoring invalid battery replacement note for %s", source)
+            continue
+
+        valid_record = {"replaced_at": replaced_at}
+        if note:
+            valid_record["note"] = note
+        history.append(valid_record)
+
+    return history[-MAX_REPLACEMENT_HISTORY:]
 
 
 def _fix_datetime_string(datetime_str: str) -> str:
@@ -139,16 +177,24 @@ class BatteryNotesStorage:
 
         if data is not None and "devices" in data:
             for device in data["devices"]:
+                device_data = _known_fields(DeviceEntry, device)
+                device_data[REPLACEMENT_HISTORY] = _validated_replacement_history(
+                    device_data.get(REPLACEMENT_HISTORY, []), device["device_id"]
+                )
                 devices[device["device_id"]] = DeviceEntry(
-                    **_known_fields(DeviceEntry, device)
+                    **device_data
                 )
 
         self.devices = devices
 
         if data is not None and "entities" in data:
             for entity in data["entities"]:
+                entity_data = _known_fields(EntityEntry, entity)
+                entity_data[REPLACEMENT_HISTORY] = _validated_replacement_history(
+                    entity_data.get(REPLACEMENT_HISTORY, []), entity["entity_id"]
+                )
                 entities[entity["entity_id"]] = EntityEntry(
-                    **_known_fields(EntityEntry, entity)
+                    **entity_data
                 )
 
         self.entities = entities
@@ -263,6 +309,49 @@ class BatteryNotesStorage:
         new = self.devices[device_id] = attr.evolve(old, **changes)
         self.async_schedule_save(save_delay)
         return new
+
+    @callback
+    def async_record_replacement(
+        self,
+        *,
+        replaced_at: datetime,
+        note: str | None = None,
+        device_id: str | None = None,
+        entity_id: str | None = None,
+    ) -> None:
+        """Store a replacement date and append its bounded history record."""
+        record = {"replaced_at": replaced_at.isoformat()}
+        if note := (note.strip() if note else ""):
+            record["note"] = note
+
+        if entity_id:
+            entry = self.async_get_entity(entity_id) or {}
+            history = entry.get(REPLACEMENT_HISTORY, [])
+            changes = {
+                LAST_REPLACED: replaced_at,
+                REPLACEMENT_HISTORY: [*history, record][
+                    -MAX_REPLACEMENT_HISTORY:
+                ],
+            }
+            if entity_id in self.entities:
+                self.async_update_entity(entity_id, changes)
+            else:
+                self.async_create_entity(entity_id, changes)
+        elif device_id:
+            entry = self.async_get_device(device_id) or {}
+            history = entry.get(REPLACEMENT_HISTORY, [])
+            changes = {
+                LAST_REPLACED: replaced_at,
+                REPLACEMENT_HISTORY: [*history, record][
+                    -MAX_REPLACEMENT_HISTORY:
+                ],
+            }
+            if device_id in self.devices:
+                self.async_update_device(device_id, changes)
+            else:
+                self.async_create_device(device_id, changes)
+        else:
+            raise ValueError("A device or entity ID is required")
 
     @callback
     def async_change_device_id(self, old_device_id: str, new_device_id: str) -> None:

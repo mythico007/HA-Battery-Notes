@@ -16,6 +16,7 @@ jobs:
       MODEL_ID: ""
       BQT: ""
       LOW_THRESHOLD: ""
+      INCREASE_THRESHOLD: ""
       MODE: ""
       TITLE_MODE: ""
       MANUAL: ""
@@ -62,19 +63,22 @@ jobs:
             if new_device.get("model_id", "MISSING").strip() == "":
               del new_device["model_id"]
 
-            # Normalize the optional model-specific low battery threshold.
-            raw_low_threshold = str(
-              new_device.get("battery_low_threshold", "")
-            ).strip()
-            numeric_low_threshold = int(raw_low_threshold) if raw_low_threshold else 0
-            if not 0 <= numeric_low_threshold <= 99:
-              raise ValueError(
-                "battery_low_threshold must be a whole number from 0 to 99"
-              )
-            if numeric_low_threshold:
-              new_device["battery_low_threshold"] = numeric_low_threshold
-            else:
-              new_device.pop("battery_low_threshold", None)
+            # Normalize optional model-specific battery thresholds.
+            def normalize_threshold(field):
+              raw_value = str(new_device.get(field, "")).strip()
+              value = int(raw_value) if raw_value else 0
+              if not 0 <= value <= 99:
+                raise ValueError(f"{field} must be a whole number from 0 to 99")
+              if value:
+                new_device[field] = value
+              else:
+                new_device.pop(field, None)
+              return value
+
+            numeric_low_threshold = normalize_threshold("battery_low_threshold")
+            numeric_increase_threshold = normalize_threshold(
+              "battery_increase_threshold"
+            )
 
             # Fix common typo in battery type
             if new_device.get("battery_type", "").lower() == "rechargable":
@@ -102,12 +106,22 @@ jobs:
             set_env("MODEL", new_device['model'])
             set_env("MODEL_ID", new_device.get('model_id', ''))
             set_env("BQT", f"{numeric_quantity}x {new_device['battery_type']}")
-            threshold_display = (
+            low_threshold_display = (
               f"{numeric_low_threshold}%"
               if numeric_low_threshold
               else "Integration default"
             )
-            set_env("LOW_THRESHOLD", threshold_display)
+            set_env(
+              "LOW_THRESHOLD", low_threshold_display
+            )
+            increase_threshold_display = (
+              f"{numeric_increase_threshold}%"
+              if numeric_increase_threshold
+              else "Integration default"
+            )
+            set_env(
+              "INCREASE_THRESHOLD", increase_threshold_display
+            )
 
             if duplicate_found:
               set_env("MODE", "updates")
@@ -150,6 +164,7 @@ jobs:
             Model ID: ${{ env.MODEL_ID }}
             Battery: ${{ env.BQT }}
             Model-specific low battery threshold: ${{ env.LOW_THRESHOLD }}
+            Model-specific battery increase threshold: ${{ env.INCREASE_THRESHOLD }}
             It closes issue #${{ github.event.issue.number }}
 
             If Battery Notes Plus is useful to you please

@@ -72,3 +72,16 @@ body:
       placeholder: ex. 20
     validations:
       required: false
+
+  - type: input
+    id: battery_increase_threshold
+    attributes:
+      label: Model-specific battery increase threshold (%)
+      description: >-
+        Optional whole number from 0 to 99. Sets the minimum increase between
+        battery reports that triggers the
+        `battery_notes_plus_battery_increased` event. Leave blank or enter 0 to
+        use the integration default.
+      placeholder: ex. 25
+    validations:
+      required: false

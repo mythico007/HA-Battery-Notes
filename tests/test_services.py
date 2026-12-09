@@ -1,5 +1,6 @@
 """Tests for Battery Notes Plus services."""
 
+from dataclasses import replace
 from datetime import datetime, timedelta
 from types import MappingProxyType
 
@@ -31,6 +32,7 @@ from custom_components.battery_notes_plus.const import (
     EVENT_BATTERY_REPLACED,
     EVENT_BATTERY_THRESHOLD,
     LAST_REPLACED,
+    REPLACEMENT_HISTORY,
     SERVICE_BATTERY_REPLACED,
     SERVICE_CHECK_BATTERY_LAST_REPLACED,
     SERVICE_CHECK_BATTERY_LAST_REPORTED,
@@ -39,6 +41,9 @@ from custom_components.battery_notes_plus.const import (
     SERVICE_DATA_DAYS_LAST_REPLACED,
     SERVICE_DATA_DAYS_LAST_REPORTED,
     SERVICE_DATA_RAISE_EVENTS,
+    SERVICE_DATA_REPLACEMENT_NOTE,
+    SERVICE_GET_BATTERY_REPLACEMENT_HISTORY,
+    SERVICE_GET_BATTERY_SHOPPING_LIST,
     SUBENTRY_BATTERY_NOTE,
 )
 from freezegun.api import FrozenDateTimeFactory
@@ -125,7 +130,11 @@ async def test_set_battery_replaced(
     await hass.services.async_call(
         DOMAIN,
         SERVICE_BATTERY_REPLACED,
-        {**target_data, **date_data},
+        {
+            **target_data,
+            **date_data,
+            SERVICE_DATA_REPLACEMENT_NOTE: "Replaced during maintenance",
+        },
         blocking=True,
     )
     await hass.async_block_till_done()
@@ -138,6 +147,12 @@ async def test_set_battery_replaced(
     store = battery_note_config_entry.runtime_data.store
     stored_entries = {**store.async_get_devices(), **store.async_get_entities()}
     assert stored_entries[source_key][LAST_REPLACED] == replaced_at
+    assert stored_entries[source_key][REPLACEMENT_HISTORY] == [
+        {
+            "replaced_at": expected_replaced,
+            "note": "Replaced during maintenance",
+        }
+    ]
     battery_after = hass.states.get(battery_id)
     assert battery_after is not None
     assert battery_after.state == battery_before.state
@@ -160,8 +175,120 @@ async def test_set_battery_replaced(
         ATTR_BATTERY_QUANTITY: 2,
         ATTR_NOTE: "",
     }
+    history_response = await hass.services.async_call(
+        DOMAIN,
+        SERVICE_GET_BATTERY_REPLACEMENT_HISTORY,
+        blocking=True,
+        return_response=True,
+    )
+    assert history_response == {
+        "battery_replacement_history": [
+            {
+                ATTR_DEVICE_ID: subentry.data.get(CONF_DEVICE_ID, ""),
+                ATTR_SOURCE_ENTITY_ID: subentry.data.get(CONF_SOURCE_ENTITY_ID, ""),
+                ATTR_DEVICE_NAME: "Door battery note",
+                ATTR_BATTERY_TYPE_AND_QUANTITY: "2× AA",
+                "replacements": [
+                    {
+                        "replaced_at": expected_replaced,
+                        "note": "Replaced during maintenance",
+                    }
+                ],
+            }
+        ]
+    }
 
 
+@pytest.mark.parametrize(
+    "level",
+    [
+        pytest.param("5", id="low"),
+        pytest.param("55", id="not-low"),
+    ],
+)
+async def test_get_battery_shopping_list(
+    hass: HomeAssistant,
+    battery_note_config_entry: MockConfigEntry,
+    mock_battery_note_subentry: ConfigSubentry,
+    battery_note_sensor: er.RegistryEntry,
+    level: str,
+) -> None:
+    """Test the shopping list groups low notes by battery type and sums quantities."""
+    additional_note = replace(
+        mock_battery_note_subentry,
+        data=MappingProxyType(
+            {
+                **mock_battery_note_subentry.data,
+                CONF_BATTERY_QUANTITY: 3,
+            }
+        ),
+        subentry_id="additional-battery-note",
+        title="Additional battery note",
+        unique_id="bn_additional_battery",
+    )
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        version=battery_note_config_entry.version,
+        title=battery_note_config_entry.title,
+        data=battery_note_config_entry.data,
+        options=battery_note_config_entry.options,
+        subentries_data=[
+            mock_battery_note_subentry.as_dict(),
+            additional_note.as_dict(),
+        ],
+    )
+    await setup_integration(hass, entry)
+    hass.states.async_set(
+        battery_note_sensor.entity_id,
+        level,
+        {
+            ATTR_DEVICE_CLASS: SensorDeviceClass.BATTERY,
+            ATTR_UNIT_OF_MEASUREMENT: PERCENTAGE,
+        },
+    )
+    await hass.async_block_till_done()
+
+    response = await hass.services.async_call(
+        DOMAIN,
+        SERVICE_GET_BATTERY_SHOPPING_LIST,
+        blocking=True,
+        return_response=True,
+    )
+
+    assert response is not None
+    is_low = level == "5"
+    shopping_list = response["battery_shopping_list"]
+    assert shopping_list["battery_note_count"] == (2 if is_low else 0)
+    assert shopping_list["total_batteries"] == (5 if is_low else 0)
+    if is_low:
+        assert shopping_list["items"] == [
+            {
+                "battery_type": "AA",
+                "quantity": 5,
+                "battery_notes": [
+                    {
+                        ATTR_DEVICE_ID: mock_battery_note_subentry.data.get(
+                            CONF_DEVICE_ID, ""
+                        ),
+                        ATTR_SOURCE_ENTITY_ID: mock_battery_note_subentry.data.get(
+                            CONF_SOURCE_ENTITY_ID, ""
+                        ),
+                        ATTR_DEVICE_NAME: "Door battery note",
+                        "quantity": 2,
+                    },
+                    {
+                        ATTR_DEVICE_ID: additional_note.data.get(CONF_DEVICE_ID, ""),
+                        ATTR_SOURCE_ENTITY_ID: additional_note.data.get(
+                            CONF_SOURCE_ENTITY_ID, ""
+                        ),
+                        ATTR_DEVICE_NAME: "Additional battery note",
+                        "quantity": 3,
+                    },
+                ],
+            }
+        ]
+    else:
+        assert shopping_list["items"] == []
 @pytest.fixture(
     params=[
         pytest.param("missing-device", id="missing-device"),

@@ -124,7 +124,20 @@
       "manufacturer": "Test Manufacturer",
       "model": "Threshold sensor",
       "battery_type": "AA",
-      "battery_low_threshold": 35
+      "battery_low_threshold": 35,
+      "battery_increase_threshold": 40
+    },
+    {
+      "manufacturer": "Test Manufacturer",
+      "model": "Threshold conflict sensor",
+      "battery_type": "AAA",
+      "battery_increase_threshold": 15
+    },
+    {
+      "manufacturer": "Test Manufacturer",
+      "model": "Threshold conflict sensor",
+      "battery_type": "AAA",
+      "battery_increase_threshold": 25
     }
   ]
 }

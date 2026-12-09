@@ -7,13 +7,21 @@ Read when adding or changing actions, replacement buttons, targeting, event payl
 ## Actions and responses
 
 The public actions are `set_battery_replaced`, `check_battery_last_replaced`,
-`check_battery_last_reported`, and `check_battery_low` under `battery_notes_plus`.
+`check_battery_last_reported`, `check_battery_low`,
+`get_battery_replacement_history`, and `get_battery_shopping_list` under
+`battery_notes_plus`.
 
 - Replacement requires `device_id` or `source_entity_id`. Entity targeting takes
   precedence; device targeting prefers a device note over entity notes sharing
-  the device. Unconfigured sources raise a translated `HomeAssistantError`.
+  the device. It accepts an optional replacement note. Real replacements from this
+  action, the button, and auto-replacement are recorded; registry-derived initial
+  dates are not replacement events. Unconfigured sources raise a translated
+  `HomeAssistantError`.
 - The three check actions support optional responses. `raise_events=False`
   suppresses events without suppressing requested response data.
+- The history and shopping-list actions support optional response data. History is
+  limited to the latest 100 records per battery. The shopping list includes only
+  currently low notes and groups quantities by battery type.
 - `_response_item` converts datetimes to ISO strings for responses. Event payloads
   can contain datetime objects; do not change both formats indiscriminately.
 - Preserve response keys, including the existing `check_battery_battery_low` key

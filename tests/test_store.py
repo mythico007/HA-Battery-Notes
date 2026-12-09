@@ -9,6 +9,7 @@ from custom_components.battery_notes_plus.const import (
     DOMAIN,
     LAST_REPLACED,
     LAST_REPORTED_LEVEL,
+    REPLACEMENT_HISTORY,
     SERVICE_BATTERY_REPLACED,
 )
 from custom_components.battery_notes_plus.store import (
@@ -91,6 +92,7 @@ async def test_load_storage(
     assert coordinator.last_replaced == datetime.fromisoformat(
         "2025-06-01T10:00:00+00:00"
     )
+    assert coordinator.replacement_history == []
 
 
 async def _advance_time(
@@ -180,6 +182,38 @@ async def test_reported_updates_are_batched(
     assert _saved_note(hass_storage, storage_note)[LAST_REPORTED_LEVEL] == 45.0
     await _advance_time(hass, freezer, 1)
     assert _saved_note(hass_storage, storage_note)[LAST_REPORTED_LEVEL] == 40.0
+
+
+async def test_replacement_history_is_limited_to_100_records(
+    battery_note_config_entry: MockConfigEntry,
+    storage_note: StorageNote,
+) -> None:
+    """Test the replacement history retains only the latest 100 records."""
+    store = battery_note_config_entry.runtime_data.store
+    source_id = next(iter(storage_note.replacement_target.values()))
+    target = (
+        {"entity_id": source_id}
+        if storage_note.collection == "entities"
+        else {"device_id": source_id}
+    )
+    start = dt_util.utcnow()
+
+    for day in range(101):
+        store.async_record_replacement(
+            replaced_at=start + timedelta(days=day),
+            note=f"replacement {day}",
+            **target,
+        )
+
+    entries = (
+        store.async_get_entities()
+        if storage_note.collection == "entities"
+        else store.async_get_devices()
+    )
+    history = entries[source_id][REPLACEMENT_HISTORY]
+    assert len(history) == 100
+    assert history[0]["note"] == "replacement 1"
+    assert history[-1]["note"] == "replacement 100"
 
 
 @pytest.mark.parametrize(

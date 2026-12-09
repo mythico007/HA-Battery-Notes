@@ -8,12 +8,14 @@ LIBRARY_FILE = Path("library/library.json")
 
 
 def test_no_conflicting_devices() -> None:
-    """Test no two entries match the same device with different batteries.
+    """Test no two entries match the same device with different battery details.
 
     Matching treats such entries as ambiguous, so the device is never matched.
     Devices with variants using different batteries should use a MANUAL battery type.
     """
-    batteries: defaultdict[tuple, set[tuple[str, int]]] = defaultdict(set)
+    device_details: defaultdict[tuple, set[tuple[str, int, int, int]]] = defaultdict(
+        set
+    )
     for device in json.loads(LIBRARY_FILE.read_text())["devices"]:
         key = (
             device["manufacturer"].casefold(),
@@ -22,13 +24,14 @@ def test_no_conflicting_devices() -> None:
             (device.get("hw_version") or "").casefold(),
             device.get("model_match_method"),
         )
-        batteries[key].add(
+        device_details[key].add(
             (
                 device["battery_type"],
                 device.get("battery_quantity", 1),
                 device.get("battery_low_threshold", 0),
+                device.get("battery_increase_threshold", 0),
             )
         )
 
-    conflicts = {key: found for key, found in batteries.items() if len(found) > 1}
+    conflicts = {key: found for key, found in device_details.items() if len(found) > 1}
     assert conflicts == {}

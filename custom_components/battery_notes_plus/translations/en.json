@@ -339,6 +339,12 @@
                     "battery_last_reported_level": {
                         "name": "Battery last reported level"
                     },
+                    "battery_estimated_life_remaining_days": {
+                        "name": "Estimated battery life remaining (days)"
+                    },
+                    "battery_life_estimate_confidence": {
+                        "name": "Battery life estimate confidence"
+                    },
                     "source_entity_id": {
                         "name": "Source Entity Id"
                     },
@@ -384,6 +390,10 @@
                 "datetime_replaced": {
                     "description": "Date replaced.",
                     "name": "Date"
+                },
+                "note": {
+                    "description": "Optional note saved with this battery replacement in its history.",
+                    "name": "Note"
                 }
             },
             "name": "Set battery replaced"
@@ -425,6 +435,14 @@
                 }
             },
             "name": "Check battery low"
+        },
+        "get_battery_replacement_history": {
+            "description": "Return replacement dates and notes for configured battery notes.",
+            "name": "Get battery replacement history"
+        },
+        "get_battery_shopping_list": {
+            "description": "Return low batteries grouped by battery type and total quantity.",
+            "name": "Get battery shopping list"
         }
     },
     "issues": {

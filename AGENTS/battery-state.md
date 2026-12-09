@@ -33,6 +33,11 @@ platform entities observe sources and present the result.
   `STATE_WRITE_INTERVAL_SECONDS`. Compare raw levels where required: rounded
   display values must not hide a real change. Availability and replacement-date
   changes must still become visible promptly.
+- Battery+ estimates remaining life by linear projection from the last replacement,
+  assuming a 100% starting level. Show it only after 7 days and 5 percentage points
+  of depletion; mark confidence low for short/small observations, reports older
+  than 7 days, or registry-created replacement-date fallbacks. Refresh the
+  time-dependent estimate daily and clean up its timer on unload.
 - Keep `_unrecorded_attributes` and write throttling in mind when adding attributes;
   frequently changing metadata should not cause needless recorder writes.
 

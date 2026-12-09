@@ -51,6 +51,11 @@ Read when adding entities or changing source selection, device association, uniq
   hide option is disabled or the source changes, even if wrappers are disabled.
 - `enable_replaced` controls default registry enablement for replacement entities;
   it does not overwrite existing user enable/disable choices.
+- Battery+ exposes a linear remaining-life estimate after at least 7 days and
+  5 percentage points of depletion since the replacement date. The projection
+  assumes a 100% starting level; confidence is low for short observation windows,
+  small depletion, stale reports, or replacement dates inferred from registry
+  creation. Refresh the time-dependent estimate daily and remove its timer on unload.
 
 ## Related guidance
 

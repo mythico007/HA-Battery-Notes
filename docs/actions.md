@@ -13,8 +13,64 @@ See how to use this action in the [community contributions](./community.md)
 | `device_id`                                   | `yes`    | The device id that you want to change the battery replaced date for.                                                 |
 | `source_entity_id`                            | `yes`    | The entity id that you want to change the battery replaced date for (only used for entity associated battery notes). |
 | `datetime_replaced`                           | `yes`    | The optional datetime that you want to set the battery replaced to, if omitted the current date/time will be used.   |
+| `note`                                        | `yes`    | Optional note recorded with this replacement in the battery's history.                                               |
 
-You must specify either a device_id or entity_id, entity_id will be used in preference if both are specified.  This allows the action to work with battery notes associated with both a device and also an individual entity, whether it is part of a device or not.
+You must specify either `device_id` or `source_entity_id`. If both are specified,
+`source_entity_id` takes precedence; the action does not fall back to the device
+if that entity has no Battery Notes Plus note. This supports notes associated
+with a device or with an individual entity, whether or not the entity belongs to
+a device.
+
+## Get Battery Replacement History
+
+`battery_notes_plus.get_battery_replacement_history`
+
+Returns the replacement timeline for each configured battery note that has history.
+Each item includes its device/entity IDs, device name, battery type and quantity, and
+up to the latest 100 replacements with `replaced_at` timestamps and optional `note`
+values. Replacements performed through this action, the replace button, or automatic
+battery replacement are recorded; a date inferred from the Home Assistant registry
+is only an initial estimate and is not added as a replacement event.
+
+Call the action with response data enabled. The response is returned under
+`battery_replacement_history`. Each item contains the battery note identifiers and
+name, `battery_type_and_quantity`, and a `replacements` array. Each replacement has
+a `replaced_at` ISO timestamp and includes `note` only when one was provided.
+
+```yaml
+battery_replacement_history:
+  - device_id: "device-id"
+    source_entity_id: ""
+    device_name: "Door sensor"
+    battery_type_and_quantity: "2× AA"
+    replacements:
+      - replaced_at: "2026-12-01T10:30:00+00:00"
+        note: "Changed both cells"
+```
+
+## Get Battery Shopping List
+
+`battery_notes_plus.get_battery_shopping_list`
+
+Returns only battery notes currently marked low, grouped by battery type. Each item
+includes the summed battery quantity and the contributing battery notes. The response
+also includes the number of low battery notes and total batteries to purchase. The
+response is returned under `battery_shopping_list`. Each item contains a
+`battery_type`, summed `quantity`, and the contributing `battery_notes`.
+
+```yaml
+battery_shopping_list:
+  items:
+    - battery_type: "AA"
+      quantity: 4
+      battery_notes:
+        - device_id: "device-id"
+          source_entity_id: ""
+          device_name: "Door sensor"
+          quantity: 2
+  battery_note_count: 2
+  total_batteries: 4
+```
 
 ## Check Battery Last Replaced
 

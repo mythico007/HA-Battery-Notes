@@ -74,6 +74,7 @@ from .const import (
     LAST_REPLACED,
     LAST_REPORTED,
     LAST_REPORTED_LEVEL,
+    REPLACEMENT_HISTORY,
 )
 from .filters import LowOutlierFilter
 from .store import REPORTED_SAVE_DELAY, SAVE_DELAY, BatteryNotesStorage
@@ -493,7 +494,7 @@ class BatteryNotesSubentryCoordinator(DataUpdateCoordinator[None]):
         if not self.config_entry.runtime_data.domain_config.auto_replace_battery:
             return
 
-        self.last_replaced = dt_util.utcnow()
+        self.record_battery_replacement(dt_util.utcnow())
         if notify_listeners:
             self.async_set_updated_data(None)
 
@@ -782,6 +783,31 @@ class BatteryNotesSubentryCoordinator(DataUpdateCoordinator[None]):
             self.async_update_entity_config(entity_id=self.source_entity_id, data=entry)
         elif self.device_id:
             self.async_update_device_config(device_id=self.device_id, data=entry)
+
+    @property
+    def replacement_history(self) -> list[dict[str, str]]:
+        """Get the saved battery replacement timeline."""
+        if self.source_entity_id:
+            entry = self.config_entry.runtime_data.store.async_get_entity(
+                self.source_entity_id
+            )
+        else:
+            entry = self.config_entry.runtime_data.store.async_get_device(
+                self.device_id
+            )
+        return entry.get(REPLACEMENT_HISTORY, []) if entry else []
+
+    def record_battery_replacement(
+        self, value: datetime, note: str | None = None
+    ) -> None:
+        """Record a replacement in both the current date and replacement history."""
+        replaced_at = _ensure_utc(value)
+        self.config_entry.runtime_data.store.async_record_replacement(
+            replaced_at=replaced_at,
+            note=note,
+            device_id=self.device_id if not self.source_entity_id else None,
+            entity_id=self.source_entity_id,
+        )
 
     @property
     def last_reported(self) -> datetime | None:

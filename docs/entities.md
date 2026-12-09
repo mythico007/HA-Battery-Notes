@@ -12,6 +12,16 @@ The original battery can optionally be hidden by adding a [configuration setting
 
 See how to use this entity in the [community contributions](./community.md)
 
+The remaining-life estimate projects the observed battery drain linearly,
+assuming the battery was at 100% when last replaced. It is not a guarantee:
+temperature, device usage, battery chemistry, and nonlinear discharge can affect
+actual life. The estimate appears after at least 7 days and 5 percentage points
+of depletion since replacement. Confidence is `low` if there is less than 90 days
+of observation or less than 15 percentage points of depletion, the latest report
+is more than 7 days old, or the replacement date comes from the Home Assistant
+registry creation date. Otherwise, confidence is `moderate`. The estimate is
+updated daily and is omitted when there is not enough valid history.
+
 | <div style="width:200px">Attribute</div> | Type     | Description                                                                        |
 | ---------------------------------------- | -------- | ---------------------------------------------------------------------------------- |
 | `battery_quantity`                       | `int`    | The quantity of batteries                                                          |
@@ -24,6 +34,8 @@ See how to use this entity in the [community contributions](./community.md)
 | `battery_low_threshold`                  | `int`    | The individual, group, or global threshold for when the battery is low             |
 | `battery_last_reported`                  | `string` | The datetime when the battery level was last reported                              |
 | `battery_last_reported_level`            | `float`  | The level when the battery was last reported                                       |
+| `battery_estimated_life_remaining_days`  | `float`  | Estimated remaining battery life in days, when enough percentage history is available |
+| `battery_life_estimate_confidence`       | `string` | `low` or `moderate`; low indicates limited history, stale reports, or an inferred replacement date |
 | `device_id`                              | `string` | The device_id of the device                                                        |
 | `device_name`                            | `string` | The name of the device, if you have renamed the battery note it will use this name |
 | `source_entity_id`                       | `string` | The entity_id the battery note is associated with                                  |
@@ -54,7 +66,8 @@ The last time the battery of the device was replaced.
 
 `button.{{device_name}}_battery_replaced`
 
-A button to set the battery_last_replaced entity to now.
+A button to set `battery_last_replaced` to now and add the replacement to the
+battery's replacement history.
 
 ## Battery Low
 

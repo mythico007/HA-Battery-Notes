@@ -20,6 +20,13 @@ set_battery_replaced:
       required: false
       selector:
         datetime:
+    note:
+      name: Note
+      description: Optional note saved with this battery replacement in its history.
+      required: false
+      selector:
+        text:
+          multiline: true
 check_battery_last_replaced:
   name: Check battery replaced
   description: Get or raise events for devices that haven't had their battery replaced.
@@ -72,3 +79,11 @@ check_battery_low:
       default: true
       selector:
         boolean:
+
+get_battery_replacement_history:
+  name: Get battery replacement history
+  description: Return replacement dates and notes for configured battery notes.
+
+get_battery_shopping_list:
+  name: Get battery shopping list
+  description: Return low batteries grouped by battery type and total quantity.

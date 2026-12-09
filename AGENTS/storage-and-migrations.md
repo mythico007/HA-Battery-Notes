@@ -11,7 +11,8 @@ the key `battery_notes_plus.storage`; library files live in the HA configuration
 directory under `.storage/battery_notes_plus/`.
 
 - History is keyed by source entity ID for entity notes, and device ID for device
-  notes. It holds last-replaced, last-reported, and last-reported-level data.
+  notes. It holds last-replaced, last-reported, and last-reported-level data, plus a
+  bounded replacement timeline of at most 100 records.
 - `hidden_entities` stores source registry IDs by subentry ID separately from
   history. Removal clears that ownership while preserving history. Config-entry
   migration from v4 to v5 adopts sources marked `INTEGRATION` hidden when
@@ -27,10 +28,12 @@ directory under `.storage/battery_notes_plus/`.
   Do not add automatic history deletion as incidental cleanup. Repair flows have
   their own explicit removal/reassociation behavior.
 - Store loading ignores unknown fields for compatibility with newer stored data.
-  Its migration also repairs legacy datetime strings. Preserve those behaviors.
+  Its migration also repairs legacy datetime strings. Replacement timeline records
+  are optional for older storage and are validated when loaded. Preserve those
+  behaviors.
 - Config version is currently **5**. `async_migrate_integration` consolidates v1/v2
   entries into v3 subentries; `async_migrate_entry` moves v3 advanced settings into
-  their nested structure. Storage versioning is separate, currently **1.4**.
+  their nested structure. Storage versioning is separate, currently **1.5**.
 - Config migrations must preserve entity ownership, subentry associations, unique
   IDs, and supported user registry settings. Keep ignored entries and unsupported
   future config versions in mind.

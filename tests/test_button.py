@@ -188,6 +188,9 @@ async def test_press_battery_replaced_button(
         subentry.data.get(CONF_SOURCE_ENTITY_ID) or subentry.data[CONF_DEVICE_ID]
     )
     assert stored_entries[source_key][LAST_REPLACED] == pressed_at
+    assert stored_entries[source_key]["battery_replacement_history"] == [
+        {"replaced_at": pressed_at.isoformat()}
+    ]
     battery_after = hass.states.get(battery_id)
     assert battery_after is not None
     assert battery_after.state == battery_before.state

@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -23,9 +23,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import TemplateError
-from homeassistant.helpers import (
-    entity_registry as er,
-)
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.entity_registry import (
@@ -36,16 +34,19 @@ from homeassistant.helpers.event import (
     EventStateReportedData,
     async_track_state_change_event,
     async_track_state_report_event,
+    async_track_time_interval,
 )
 from homeassistant.helpers.typing import StateType
 from homeassistant.util import dt as dt_util
 
 from .common import async_hide_source_battery, validate_is_float
 from .const import (
+    ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS,
     ATTR_BATTERY_INCREASE_THRESHOLD,
     ATTR_BATTERY_LAST_REPLACED,
     ATTR_BATTERY_LAST_REPORTED,
     ATTR_BATTERY_LAST_REPORTED_LEVEL,
+    ATTR_BATTERY_LIFE_ESTIMATE_CONFIDENCE,
     ATTR_BATTERY_LOW,
     ATTR_BATTERY_LOW_THRESHOLD,
     ATTR_BATTERY_QUANTITY,
@@ -76,6 +77,72 @@ class BatteryNotesSensorEntityDescription(
 
 
 _LOGGER = logging.getLogger(__name__)
+
+_BATTERY_LIFE_ESTIMATE_MIN_AGE = timedelta(days=7)
+_BATTERY_LIFE_ESTIMATE_MIN_DROP = 5
+_BATTERY_LIFE_ESTIMATE_LOW_CONFIDENCE_AGE = timedelta(days=90)
+_BATTERY_LIFE_ESTIMATE_MAX_REPORT_AGE = timedelta(days=7)
+_BATTERY_LIFE_ESTIMATE_LOW_CONFIDENCE_DROP = 15
+_BATTERY_LIFE_ESTIMATE_UPDATE_INTERVAL = timedelta(days=1)
+_SECONDS_PER_DAY = timedelta(days=1).total_seconds()
+
+
+def _estimate_battery_life(
+    coordinator: BatteryNotesSubentryCoordinator,
+) -> tuple[float, str] | None:
+    """Estimate remaining days from depletion since the last replacement."""
+    last_replaced = coordinator.last_replaced
+    last_reported = coordinator.last_reported
+    level = coordinator.last_reported_level
+    now = dt_util.utcnow()
+
+    if (
+        last_replaced is None
+        or last_reported is None
+        or level is None
+        or not 0 <= level <= 100
+        or last_reported < last_replaced
+        or last_reported > now
+    ):
+        return None
+
+    elapsed = last_reported - last_replaced
+    depletion = 100 - level
+    if (
+        elapsed < _BATTERY_LIFE_ESTIMATE_MIN_AGE
+        or depletion < _BATTERY_LIFE_ESTIMATE_MIN_DROP
+    ):
+        return None
+
+    report_age = now - last_reported
+    remaining_days = max(
+        0,
+        elapsed.total_seconds() * level / depletion / _SECONDS_PER_DAY
+        - report_age.total_seconds() / _SECONDS_PER_DAY,
+    )
+    low_confidence = (
+        elapsed < _BATTERY_LIFE_ESTIMATE_LOW_CONFIDENCE_AGE
+        or depletion < _BATTERY_LIFE_ESTIMATE_LOW_CONFIDENCE_DROP
+        or report_age > _BATTERY_LIFE_ESTIMATE_MAX_REPORT_AGE
+        or _last_replaced_is_registry_creation_date(coordinator, last_replaced)
+    )
+    return round(remaining_days, 1), "low" if low_confidence else "moderate"
+
+
+def _last_replaced_is_registry_creation_date(
+    coordinator: BatteryNotesSubentryCoordinator, last_replaced: datetime
+) -> bool:
+    """Check whether the replacement date is the registry-created fallback."""
+    if coordinator.device_id:
+        device = dr.async_get(coordinator.hass).async_get(coordinator.device_id)
+        created_at = device.created_at if device else None
+    elif coordinator.source_entity_id:
+        entity = er.async_get(coordinator.hass).async_get(coordinator.source_entity_id)
+        created_at = entity.created_at if entity else None
+    else:
+        created_at = None
+
+    return created_at is not None and dt_util.as_utc(created_at) == last_replaced
 
 
 async def async_setup_entry(
@@ -378,6 +445,22 @@ class BatteryNotesBatteryPlusBaseSensor(BatteryNotesEntity, RestoreSensor):
         self._last_written_last_replaced: datetime | None = None
         self._last_written_available: bool | None = None
 
+    async def async_added_to_hass(self) -> None:
+        """Refresh the remaining-life estimate daily as time passes."""
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            async_track_time_interval(
+                self.hass,
+                self._handle_life_estimate_interval,
+                _BATTERY_LIFE_ESTIMATE_UPDATE_INTERVAL,
+            )
+        )
+
+    @callback
+    def _handle_life_estimate_interval(self, _now: datetime) -> None:
+        """Update the time-dependent remaining-life estimate."""
+        self._write_tracked_ha_state()
+
     @callback
     def _write_tracked_ha_state(self) -> None:
         """Write state at startup, on value changes, on important attributes or when interval elapsed."""
@@ -429,6 +512,12 @@ class BatteryNotesBatteryPlusBaseSensor(BatteryNotesEntity, RestoreSensor):
 
         if self.enable_replaced:
             attrs[ATTR_BATTERY_LAST_REPLACED] = self.coordinator.last_replaced
+
+        if estimate := _estimate_battery_life(self.coordinator):
+            (
+                attrs[ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS],
+                attrs[ATTR_BATTERY_LIFE_ESTIMATE_CONFIDENCE],
+            ) = estimate
 
         # Other attributes that should follow battery, attribute list is unsorted
         attrs[ATTR_DEVICE_ID] = self.coordinator.device_id or ""

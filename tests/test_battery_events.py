@@ -6,9 +6,11 @@ from types import MappingProxyType
 
 import pytest
 from custom_components.battery_notes_plus.const import (
+    ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS,
     ATTR_BATTERY_LAST_REPLACED,
     ATTR_BATTERY_LAST_REPORTED,
     ATTR_BATTERY_LEVEL,
+    ATTR_BATTERY_LIFE_ESTIMATE_CONFIDENCE,
     ATTR_BATTERY_LOW,
     ATTR_BATTERY_THRESHOLD_REMINDER,
     ATTR_DEVICE_ID,
@@ -36,6 +38,7 @@ from freezegun.api import FrozenDateTimeFactory
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
     async_capture_events,
+    async_fire_time_changed,
 )
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
@@ -571,6 +574,72 @@ async def test_repeated_reports_throttled(
     assert coordinator.last_reported == dt_util.utcnow()
 
 
+async def test_estimated_battery_life_counts_down(
+    hass: HomeAssistant,
+    battery_note_config_entry: MockConfigEntry,
+    battery_note_sensor: er.RegistryEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Test the estimate appears after enough depletion and decreases daily."""
+    await setup_integration(hass, battery_note_config_entry)
+    battery_plus_id = _battery_plus_entity_id(hass, battery_note_config_entry)
+
+    freezer.tick(timedelta(days=30))
+    await _set_level(hass, battery_note_sensor.entity_id, "45")
+    attributes = hass.states.get(battery_plus_id).attributes
+    assert attributes[ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS] == 24.5
+    assert attributes[ATTR_BATTERY_LIFE_ESTIMATE_CONFIDENCE] == "low"
+
+    freezer.tick(timedelta(days=15))
+    async_fire_time_changed(hass, dt_util.utcnow())
+    await hass.async_block_till_done()
+
+    attributes = hass.states.get(battery_plus_id).attributes
+    assert attributes[ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS] == 9.5
+    assert attributes[ATTR_BATTERY_LIFE_ESTIMATE_CONFIDENCE] == "low"
+
+
+async def test_estimated_battery_life_requires_observed_depletion(
+    hass: HomeAssistant,
+    battery_note_config_entry: MockConfigEntry,
+    battery_note_sensor: er.RegistryEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Test estimates stay hidden until at least five percentage points are lost."""
+    await setup_integration(hass, battery_note_config_entry)
+    battery_plus_id = _battery_plus_entity_id(hass, battery_note_config_entry)
+
+    freezer.tick(timedelta(days=30))
+    await _set_level(hass, battery_note_sensor.entity_id, "98")
+
+    attributes = hass.states.get(battery_plus_id).attributes
+    assert ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS not in attributes
+    assert ATTR_BATTERY_LIFE_ESTIMATE_CONFIDENCE not in attributes
+
+
+async def test_estimated_battery_life_confidence_improves_with_history(
+    hass: HomeAssistant,
+    battery_note_config_entry: MockConfigEntry,
+    battery_note_sensor: er.RegistryEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Test a recent replacement and sustained decline produce moderate confidence."""
+    await setup_integration(hass, battery_note_config_entry)
+    coordinator = next(
+        iter(battery_note_config_entry.runtime_data.subentry_coordinators.values())
+    )
+    battery_plus_id = _battery_plus_entity_id(hass, battery_note_config_entry)
+
+    coordinator.last_replaced = dt_util.utcnow() - timedelta(minutes=1)
+    await _set_level(hass, battery_note_sensor.entity_id, "100")
+    freezer.tick(timedelta(days=120))
+    await _set_level(hass, battery_note_sensor.entity_id, "80")
+
+    attributes = hass.states.get(battery_plus_id).attributes
+    assert attributes[ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS] == 480.0
+    assert attributes[ATTR_BATTERY_LIFE_ESTIMATE_CONFIDENCE] == "moderate"
+
+
 @pytest.fixture(params=["device", "standalone-entity"])
 def binary_note_entry(
     hass: HomeAssistant,
@@ -855,6 +924,10 @@ async def test_auto_replace_from_low_template_updates_sensor(
         }[replacement_count]
     )
     assert len(replacements) == replacement_count
+    coordinator = template_note_entry.runtime_data.subentry_coordinators[
+        subentry.subentry_id
+    ]
+    assert len(coordinator.replacement_history) == replacement_count
 
 
 @pytest.fixture(params=[False, True], ids=["default", "retain-state"])

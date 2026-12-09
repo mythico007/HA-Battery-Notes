@@ -14,14 +14,20 @@ Track the battery type, when the battery was replaced, when a battery is low bas
 
 The library makes adding battery notes easy, identifying the type of battery when known, but you can also add your own manually.
 
+Battery Notes Plus also estimates remaining battery life from reported battery
+levels, keeps a replacement timeline for each battery, and provides an action
+response with a shopping list of batteries that are currently low. See the
+[entity](docs/entities.md) and [action](docs/actions.md) guides for details and
+limitations of the estimate.
+
 ## Model-specific battery thresholds
 
-Battery Notes Plus supports model-specific low-battery thresholds in the device
-library. When a matching device is discovered, its library entry can provide an
-initial threshold tailored to that model instead of relying on the global
-default. You can adjust it for an individual battery note or use a
-[threshold group](docs/configuration.md#battery-threshold-groups-and-bulk-updates).
-See the [library guide](docs/library.md) for how to define a model threshold.
+Battery Notes Plus supports model-specific low-battery and battery-increase
+thresholds in the device library. When a matching device is discovered, its
+library entry can provide initial thresholds tailored to that model instead of
+relying on the global defaults. You can adjust them for an individual battery
+note or use a [threshold group](docs/configuration.md#battery-threshold-groups-and-bulk-updates).
+See the [library guide](docs/library.md) for how to define model thresholds.
 
 **Dashboard cards usage**
 

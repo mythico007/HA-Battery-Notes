@@ -31,6 +31,12 @@
         },
         "check_battery_low": {
             "service": "mdi:battery-alert"
+        },
+        "get_battery_replacement_history": {
+            "service": "mdi:history"
+        },
+        "get_battery_shopping_list": {
+            "service": "mdi:cart"
         }
     },
     "triggers": {

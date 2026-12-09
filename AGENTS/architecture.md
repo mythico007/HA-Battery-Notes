@@ -14,7 +14,7 @@ Paths below are relative to `custom_components/battery_notes_plus/` unless speci
 | `config_flow.py` | Initial integration setup, global options, discovery confirmation, manual device/entity subentries, reconfiguration |
 | `coordinator.py` | Runtime dataclasses, source linking, per-note state, thresholds/events, access to persisted history |
 | `entity.py` | Shared coordinator entity, naming, availability, source-device association, entity descriptions |
-| `sensor.py` | Battery type, last-replaced timestamp, wrapped/template Battery+ sensors |
+| `sensor.py` | Battery type, last-replaced timestamp, wrapped/template Battery+ sensors, estimated battery-life attributes |
 | `binary_sensor.py` | Low-battery entities for percentage, binary, and template sources |
 | `button.py` | Battery-replaced button |
 | `services.py` / `services.yaml` | Action registration and handlers / UI action definitions |

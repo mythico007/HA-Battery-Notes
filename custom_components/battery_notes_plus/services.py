@@ -21,7 +21,9 @@ from .const import (
     ATTR_BATTERY_LAST_REPORTED,
     ATTR_BATTERY_LAST_REPORTED_DAYS,
     ATTR_BATTERY_LAST_REPORTED_LEVEL,
+    ATTR_BATTERY_TYPE_AND_QUANTITY,
     ATTR_DEVICE_ID,
+    ATTR_DEVICE_NAME,
     ATTR_SOURCE_ENTITY_ID,
     DOMAIN,
     EVENT_BATTERY_NOT_REPLACED,
@@ -40,6 +42,9 @@ from .const import (
     SERVICE_DATA_DAYS_LAST_REPLACED,
     SERVICE_DATA_DAYS_LAST_REPORTED,
     SERVICE_DATA_RAISE_EVENTS,
+    SERVICE_DATA_REPLACEMENT_NOTE,
+    SERVICE_GET_BATTERY_REPLACEMENT_HISTORY,
+    SERVICE_GET_BATTERY_SHOPPING_LIST,
 )
 from .coordinator import BatteryNotesConfigEntry
 
@@ -89,6 +94,20 @@ def async_setup_services(hass: HomeAssistant) -> None:
         supports_response=SupportsResponse.OPTIONAL,
     )
 
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_GET_BATTERY_REPLACEMENT_HISTORY,
+        _async_get_battery_replacement_history,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_GET_BATTERY_SHOPPING_LIST,
+        _async_get_battery_shopping_list,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+
 
 async def _async_battery_replaced(call: ServiceCall) -> ServiceResponse:
     """Handle the service call."""
@@ -102,6 +121,7 @@ async def _async_battery_replaced(call: ServiceCall) -> ServiceResponse:
         )
     else:
         datetime_replaced = dt_util.utcnow()
+    replacement_note = call.data.get(SERVICE_DATA_REPLACEMENT_NOTE)
 
     entity_registry = er.async_get(call.hass)
     device_registry = dr.async_get(call.hass)
@@ -129,7 +149,9 @@ async def _async_battery_replaced(call: ServiceCall) -> ServiceResponse:
                     and coordinator.source_entity_id
                     and coordinator.source_entity_id == source_entity_id
                 ):
-                    coordinator.last_replaced = datetime_replaced
+                    coordinator.record_battery_replacement(
+                        datetime_replaced, replacement_note
+                    )
                     await coordinator.async_request_refresh()
 
                     _LOGGER.debug(
@@ -179,7 +201,7 @@ async def _async_battery_replaced(call: ServiceCall) -> ServiceResponse:
         coordinator = next(
             (match for match in matches if not match.source_entity_id), matches[0]
         )
-        coordinator.last_replaced = datetime_replaced
+        coordinator.record_battery_replacement(datetime_replaced, replacement_note)
         await coordinator.async_request_refresh()
 
         _LOGGER.debug(
@@ -349,4 +371,82 @@ async def _async_battery_low(call: ServiceCall) -> ServiceResponse:
 
     if call.return_response:
         return {"check_battery_battery_low": cast(Any, return_items)}
+    return None
+
+
+async def _async_get_battery_replacement_history(
+    call: ServiceCall,
+) -> ServiceResponse:
+    """Return saved replacement timelines for all configured battery notes."""
+    notes: list[dict[str, Any]] = []
+    for config_entry in call.hass.config_entries.async_loaded_entries(DOMAIN):
+        battery_config_entry = cast(BatteryNotesConfigEntry, config_entry)
+        for coordinator in (
+            battery_config_entry.runtime_data.subentry_coordinators or {}
+        ).values():
+            if coordinator.is_orphaned or not (
+                history := coordinator.replacement_history
+            ):
+                continue
+            notes.append(
+                {
+                    ATTR_DEVICE_ID: coordinator.device_id or "",
+                    ATTR_SOURCE_ENTITY_ID: coordinator.source_entity_id or "",
+                    ATTR_DEVICE_NAME: coordinator.device_name,
+                    ATTR_BATTERY_TYPE_AND_QUANTITY: (
+                        coordinator.battery_type_and_quantity
+                    ),
+                    "replacements": history,
+                }
+            )
+
+    if call.return_response:
+        return {"battery_replacement_history": cast(Any, notes)}
+    return None
+
+
+async def _async_get_battery_shopping_list(call: ServiceCall) -> ServiceResponse:
+    """Return low-battery notes grouped by battery type and quantity."""
+    items: dict[str, dict[str, Any]] = {}
+    low_note_count = 0
+
+    for config_entry in call.hass.config_entries.async_loaded_entries(DOMAIN):
+        battery_config_entry = cast(BatteryNotesConfigEntry, config_entry)
+        for coordinator in (
+            battery_config_entry.runtime_data.subentry_coordinators or {}
+        ).values():
+            if coordinator.is_orphaned or not coordinator.battery_low:
+                continue
+
+            low_note_count += 1
+            battery_type = coordinator.battery_type
+            item = items.setdefault(
+                battery_type.casefold(),
+                {
+                    "battery_type": battery_type,
+                    "quantity": 0,
+                    "battery_notes": [],
+                },
+            )
+            item["quantity"] += coordinator.battery_quantity
+            item["battery_notes"].append(
+                {
+                    ATTR_DEVICE_ID: coordinator.device_id or "",
+                    ATTR_SOURCE_ENTITY_ID: coordinator.source_entity_id or "",
+                    ATTR_DEVICE_NAME: coordinator.device_name,
+                    "quantity": coordinator.battery_quantity,
+                }
+            )
+
+    response_items = sorted(
+        items.values(), key=lambda item: item["battery_type"].casefold()
+    )
+    if call.return_response:
+        return {
+            "battery_shopping_list": {
+                "items": cast(Any, response_items),
+                "battery_note_count": low_note_count,
+                "total_batteries": sum(item["quantity"] for item in response_items),
+            }
+        }
     return None

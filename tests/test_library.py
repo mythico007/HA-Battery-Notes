@@ -108,14 +108,15 @@ async def test_get_device_battery_details(
     assert result.battery_type_and_quantity == expected_battery
 
 
-async def test_model_low_threshold(loaded_library: Library) -> None:
-    """Test the model-specific low threshold is propagated with a library match."""
+async def test_model_thresholds(loaded_library: Library) -> None:
+    """Test model-specific thresholds are propagated with a library match."""
     result = await loaded_library.get_device_battery_details(
         ModelInfo("Test Manufacturer", "Threshold sensor", None, None)
     )
 
     assert result is not None
     assert result.battery_low_threshold == 35
+    assert result.battery_increase_threshold == 40
 
 
 @pytest.mark.parametrize(
@@ -160,6 +161,10 @@ async def test_model_low_threshold(loaded_library: Library) -> None:
         pytest.param(
             ModelInfo("Test Manufacturer", "Ambiguous sensor", None, None),
             id="conflicting-matches",
+        ),
+        pytest.param(
+            ModelInfo("Test Manufacturer", "Threshold conflict sensor", None, None),
+            id="conflicting-thresholds",
         ),
     ],
 )
@@ -226,6 +231,12 @@ def library_with_invalid_entries(_mock_library_file: MagicMock) -> None:
                         "battery_type": "AA",
                         "battery_low_threshold": 100,
                     },
+                    {
+                        "manufacturer": "Mi",
+                        "model": "Invalid increase threshold",
+                        "battery_type": "AA",
+                        "battery_increase_threshold": 100,
+                    },
                     "not a device",
                 ],
             }
@@ -247,4 +258,4 @@ async def test_invalid_entries_skipped(
     )
     assert details is not None
     assert details.battery_type == "CR2540"
-    assert caplog.text.count("Skipping invalid device") == 6
+    assert caplog.text.count("Skipping invalid device") == 7

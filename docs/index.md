@@ -3,6 +3,12 @@
 Integration to add battery notes to a device or entity, with automatic discovery via a growing [battery library](library.md) for devices.  
 Track the battery type, when the battery was replaced, when a battery is low based on device or global thresholds and also when a battery hasn't been reported for a while.
 
+Battery Notes Plus can estimate remaining battery life from reported levels,
+record replacement history, and return a grouped shopping list of batteries
+that are currently low. Model-specific low and increase thresholds can be
+provided by the device library; threshold groups and per-note settings can
+override the defaults.
+
 **Dashboard cards usage**
 
 A battery+ sensor provides useful attributes for easy use in dashboards, the standard battery can optionally be hidden.

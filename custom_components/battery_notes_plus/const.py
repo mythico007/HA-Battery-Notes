@@ -17,6 +17,7 @@ NAME = "Battery Notes Plus"
 LAST_REPLACED = "battery_last_replaced"
 LAST_REPORTED = "battery_last_reported"
 LAST_REPORTED_LEVEL = "battery_last_reported_level"
+REPLACEMENT_HISTORY = "battery_replacement_history"
 
 DEFAULT_BATTERY_LOW_THRESHOLD = 10
 DEFAULT_BATTERY_INCREASE_THRESHOLD = 25
@@ -58,6 +59,9 @@ DATA_LIBRARY = "library"
 
 SERVICE_BATTERY_REPLACED = "set_battery_replaced"
 SERVICE_DATA_DATE_TIME_REPLACED = "datetime_replaced"
+SERVICE_DATA_REPLACEMENT_NOTE = "note"
+SERVICE_GET_BATTERY_REPLACEMENT_HISTORY = "get_battery_replacement_history"
+SERVICE_GET_BATTERY_SHOPPING_LIST = "get_battery_shopping_list"
 
 SERVICE_CHECK_BATTERY_LAST_REPORTED = "check_battery_last_reported"
 SERVICE_DATA_DAYS_LAST_REPORTED = "days_last_reported"
@@ -92,6 +96,8 @@ ATTR_BATTERY_LAST_REPLACED_DAYS = "battery_last_replaced_days"
 ATTR_BATTERY_LAST_REPORTED = "battery_last_reported"
 ATTR_BATTERY_LAST_REPORTED_DAYS = "battery_last_reported_days"
 ATTR_BATTERY_LAST_REPORTED_LEVEL = "battery_last_reported_level"
+ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS = "battery_estimated_life_remaining_days"
+ATTR_BATTERY_LIFE_ESTIMATE_CONFIDENCE = "battery_life_estimate_confidence"
 ATTR_PREVIOUS_BATTERY_LEVEL = "previous_battery_level"
 ATTR_BATTERY_THRESHOLD_REMINDER = "reminder"
 
@@ -106,6 +112,7 @@ SERVICE_BATTERY_REPLACED_SCHEMA = probatio.All(
             probatio.Optional(ATTR_DEVICE_ID): cv.string,
             probatio.Optional(ATTR_SOURCE_ENTITY_ID): cv.string,
             probatio.Optional(SERVICE_DATA_DATE_TIME_REPLACED): cv.datetime,
+            probatio.Optional(SERVICE_DATA_REPLACEMENT_NOTE): cv.string,
         }
     ),
     cv.has_at_least_one_key(ATTR_DEVICE_ID, ATTR_SOURCE_ENTITY_ID),

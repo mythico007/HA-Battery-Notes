@@ -7,6 +7,7 @@ from unittest.mock import MagicMock, create_autospec, patch
 import pytest
 from custom_components.battery_notes_plus.const import (
     CONF_ADVANCED_SETTINGS,
+    CONF_BATTERY_INCREASE_THRESHOLD,
     CONF_BATTERY_LOW_THRESHOLD,
     CONF_BATTERY_QUANTITY,
     CONF_BATTERY_TYPE,
@@ -51,7 +52,7 @@ def mock_library(hass: HomeAssistant, request: pytest.FixtureRequest) -> MagicMo
     library = create_autospec(Library, instance=True)
     library.is_loaded = getattr(request, "param", True)
     library.get_device_battery_details.return_value = DeviceBatteryDetails(
-        "Test Manufacturer", "Door sensor", None, None, "AA", 2, 20
+        "Test Manufacturer", "Door sensor", None, None, "AA", 2, 20, 40
     )
     hass.data[DATA_LIBRARY] = library
     return library
@@ -225,6 +226,7 @@ async def test_discovery_library_loading(
     assert defaults[CONF_BATTERY_TYPE] == "AA"
     assert defaults[CONF_BATTERY_QUANTITY] == 2
     assert defaults[CONF_BATTERY_LOW_THRESHOLD] == 20
+    assert defaults[CONF_BATTERY_INCREASE_THRESHOLD] == 40
 
 
 @pytest.mark.parametrize(

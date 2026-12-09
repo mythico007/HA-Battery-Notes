@@ -315,7 +315,7 @@ async def _async_lookup_battery(
 def _apply_battery_details(
     data: dict[str, Any], device_battery_details: DeviceBatteryDetails | None
 ) -> None:
-    """Suggest the library battery metadata and model low threshold."""
+    """Suggest the library battery metadata and model thresholds."""
     data[CONF_BATTERY_QUANTITY] = 1
     if device_battery_details and not device_battery_details.is_manual:
         data[CONF_BATTERY_TYPE] = device_battery_details.battery_type
@@ -323,6 +323,10 @@ def _apply_battery_details(
         if device_battery_details.battery_low_threshold:
             data[CONF_BATTERY_LOW_THRESHOLD] = (
                 device_battery_details.battery_low_threshold
+            )
+        if device_battery_details.battery_increase_threshold:
+            data[CONF_BATTERY_INCREASE_THRESHOLD] = (
+                device_battery_details.battery_increase_threshold
             )
 
 
