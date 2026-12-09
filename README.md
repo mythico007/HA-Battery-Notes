@@ -8,6 +8,29 @@
 <!-- ha-marketplace:exclude-end -->
 **Battery Notes Plus** is an independent fork of [HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes), maintained separately with its own technical domain and update channel.
 
+## Acknowledging the upstream project
+
+Battery Notes Plus is built on the excellent [Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) integration by Andrew CodeChimp. The upstream project provides the solid foundation for tracking batteries in Home Assistant, and its extensive work and community contributions are greatly appreciated. Battery Notes Plus continues that work as an independent fork and adds optional features on top.
+
+## Feature comparison
+
+| Feature | [Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) | Battery Notes Plus |
+| --- | :---: | :---: |
+| Add battery notes to devices or entities, manually or through library discovery | Included | Included |
+| Battery+ sensor, battery type details, and low-battery detection | Included | Included |
+| Battery percentage and low-state templates | Included | Included |
+| Replacement date, replace button, and replacement actions | Included | Included |
+| Low-battery, last-reported, and last-replaced automations, events, and triggers | Included | Included |
+| Global and per-device low/increase thresholds | Included | Included |
+| Model-specific low and increase threshold defaults from the library | — | Plus-only |
+| Threshold groups and bulk threshold updates | — | Plus-only |
+| Estimated remaining battery life and confidence attribute | — | Plus-only |
+| Replacement history with optional notes (up to 100 entries per battery) | — | Plus-only |
+| Built-in shopping-list response grouped by battery type with quantities summed | — (community automations are available) | Plus-only |
+
+The comparison reflects the upstream project's currently documented features;
+upstream may add or change features independently.
+
 The integration adds battery notes to a device or entity, with automatic discovery via a growing [battery library](library.md) for devices.
 
 Track the battery type, when the battery was replaced, when a battery is low based on device or global thresholds and also when a battery hasn't been reported for a while.
