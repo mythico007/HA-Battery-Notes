@@ -31,17 +31,38 @@
       project. It helps you keep track of the batteries in your Home Assistant
       devices and build automations around them.
     </p>
+    <p>
+      <strong>Compatibility:</strong> Plus uses the same
+      <code>battery_notes</code> domain as upstream and cannot run alongside it as
+      a separate integration. Existing <code>battery_notes_plus</code> data and
+      references are not migrated automatically; back up your configuration
+      before switching.
+    </p>
 
-    <h2>Features</h2>
+    <h2>Inherited from Battery Notes</h2>
+    <p>
+      Battery Notes Plus carries forward the core work from the excellent
+      upstream integration:
+    </p>
     <ul>
       <li>Add battery notes to devices or entities, manually or through library-based discovery.</li>
-      <li>Track battery type, replacement dates, low-battery state and last-reported times.</li>
-      <li>Configure model-specific thresholds, threshold groups and bulk updates.</li>
-      <li>Estimate remaining battery life from reported levels.</li>
-      <li>Keep a replacement history, with optional notes.</li>
-      <li>Get a shopping-list response for currently low batteries, grouped by battery type and quantity.</li>
-      <li>Use battery percentage or low-state templates for devices without a standard battery sensor.</li>
+      <li>Battery+ sensor, battery type details, and low-battery detection.</li>
+      <li>Battery percentage and low-state templates, plus global and per-device thresholds.</li>
+      <li>Replacement date and button, last-reported checks, and automation events and triggers.</li>
     </ul>
+
+    <h2>Additional features in Battery Notes Plus</h2>
+    <ul>
+      <li>Model-specific low and increase threshold defaults from the device library.</li>
+      <li>Threshold groups and bulk threshold updates.</li>
+      <li>Estimate remaining battery life from reported levels.</li>
+      <li>Replacement history with optional notes (up to 100 entries per battery).</li>
+      <li>Built-in shopping-list response for currently low batteries, grouped by type and summed quantity.</li>
+    </ul>
+    <p>
+      The upstream project also has community automation examples for shopping
+      lists; the built-in grouped response is a Battery Notes Plus addition.
+    </p>
 
     <h2>Screenshots</h2>
     <p>

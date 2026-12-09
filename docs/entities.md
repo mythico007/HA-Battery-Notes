@@ -12,6 +12,8 @@ The original battery can optionally be hidden by adding a [configuration setting
 
 See how to use this entity in the [community contributions](./community.md)
 
+### Battery Notes Plus addition: remaining-life estimate
+
 The remaining-life estimate projects the observed battery drain linearly,
 assuming the battery was at 100% when last replaced. It is not a guarantee:
 temperature, device usage, battery chemistry, and nonlinear discharge can affect

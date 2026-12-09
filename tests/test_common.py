@@ -3,7 +3,7 @@
 from types import MappingProxyType
 
 import pytest
-from custom_components.battery_notes_plus.const import (
+from custom_components.battery_notes.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_BATTERY_QUANTITY,
     CONF_BATTERY_TYPE,

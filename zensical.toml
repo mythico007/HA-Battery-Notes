@@ -62,7 +62,7 @@ features = [
   # "toc.integrate",
 ]
 
-logo = "assets/logo-circle.svg"
+logo = "assets/logo-plus.png"
 
 # [project.theme.icon]
 # logo = "lucide/smile"

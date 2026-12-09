@@ -3,7 +3,7 @@ name: Validate Translations
 on:
   pull_request:
     paths:
-      - custom_components/battery_notes_plus/translations/*.json
+      - custom_components/battery_notes/translations/*.json
   workflow_dispatch:
 
 permissions:

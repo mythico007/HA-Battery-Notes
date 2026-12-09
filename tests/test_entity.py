@@ -75,7 +75,7 @@ async def test_preferred_entity_id_format(  # noqa: PLR0913
     await setup_integration(hass, battery_note_config_entry)
 
     entity_id = entity_registry.async_get_entity_id(
-        "sensor", "battery_notes_plus", PLUS_UNIQUE_ID
+        "sensor", "battery_notes", PLUS_UNIQUE_ID
     )
     assert entity_id == expected_ids[battery_note_source]
     entry = entity_registry.async_get(entity_id)
@@ -129,7 +129,7 @@ async def test_existing_entity_id_and_regeneration(  # noqa: PLR0913
     battery_note_config_entry.add_to_hass(hass)
     original = entity_registry.async_get_or_create(
         "sensor",
-        "battery_notes_plus",
+        "battery_notes",
         PLUS_UNIQUE_ID,
         config_entry=battery_note_config_entry,
         config_subentry_id="battery-note-subentry",
@@ -225,9 +225,7 @@ async def test_source_entity_name(  # noqa: PLR0913
     )
     await setup_integration(hass, battery_note_config_entry)
     assert (
-        entity_registry.async_get_entity_id(
-            "sensor", "battery_notes_plus", TYPE_UNIQUE_ID
-        )
+        entity_registry.async_get_entity_id("sensor", "battery_notes", TYPE_UNIQUE_ID)
         == expected_id
     )
 
@@ -256,9 +254,7 @@ async def test_device_name_and_id_collision(
     await setup_integration(hass, battery_note_config_entry)
 
     assert (
-        entity_registry.async_get_entity_id(
-            "sensor", "battery_notes_plus", PLUS_UNIQUE_ID
-        )
+        entity_registry.async_get_entity_id("sensor", "battery_notes", PLUS_UNIQUE_ID)
         == "sensor.remote_battery_plus_2"
     )
     assert entity_registry.async_get(occupied.entity_id) == occupied
@@ -304,7 +300,7 @@ async def test_english_ids_with_translated_display_names(  # noqa: PLR0913
         ),
     ):
         entity_id = entity_registry.async_get_entity_id(
-            platform, "battery_notes_plus", unique_id
+            platform, "battery_notes", unique_id
         )
         assert entity_id == f"{platform}.{id_prefix}{english_name}{id_suffix}"
         entry = entity_registry.async_get(entity_id)
@@ -344,7 +340,7 @@ async def test_regenerate_battery_plus_low_id(
     battery_note_config_entry.add_to_hass(hass)
     original = entity_registry.async_get_or_create(
         Platform.BINARY_SENSOR,
-        "battery_notes_plus",
+        "battery_notes",
         "bn_door_battery_battery_low",
         config_entry=battery_note_config_entry,
         config_subentry_id="battery-note-subentry",

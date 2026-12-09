@@ -52,7 +52,7 @@ variables:
   include_devices: !input include_devices
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_not_reported
+    event_type: battery_notes_battery_not_reported
     alias: Battery not reported
 conditions:
   - condition: template
@@ -76,7 +76,7 @@ actions:
             }} days {{ ''\n'' -}} Its last reported level was {{ trigger.event.data.battery_last_reported_level
             }}% {{ ''\n'' -}} You need {{ trigger.event.data.battery_quantity }}× {{ trigger.event.data.battery_type
             }}'
-          notification_id: "battery_notes_plus_not_reported {{ trigger.event.data.device_id }}-{{ trigger.event.data.source_entity_id }}"
+          notification_id: "battery_notes_not_reported {{ trigger.event.data.device_id }}-{{ trigger.event.data.source_entity_id }}"
       - alias: Run user actions
         choose: []
         default: !input user_actions

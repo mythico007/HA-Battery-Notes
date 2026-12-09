@@ -52,7 +52,7 @@ variables:
   include_devices: !input include_devices
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_not_replaced
+    event_type: battery_notes_battery_not_replaced
     alias: Battery not replaced
 conditions:
   - condition: template
@@ -77,7 +77,7 @@ actions:
             | timestamp_custom(''%Y-%m-%d'', true)
             }} {{ ''\n'' -}} You need {{ trigger.event.data.battery_quantity }}× {{ trigger.event.data.battery_type
             }}'
-          notification_id: "battery_notes_plus_not_replaced {{ trigger.event.data.device_id }}-{{ trigger.event.data.source_entity_id }}"
+          notification_id: "battery_notes_not_replaced {{ trigger.event.data.device_id }}-{{ trigger.event.data.source_entity_id }}"
       - alias: Run user actions
         choose: []
         default: !input user_actions

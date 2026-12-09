@@ -5,7 +5,7 @@ from datetime import timedelta
 from types import MappingProxyType
 
 import pytest
-from custom_components.battery_notes_plus.const import (
+from custom_components.battery_notes.const import (
     ATTR_BATTERY_ESTIMATED_LIFE_REMAINING_DAYS,
     ATTR_BATTERY_LAST_REPLACED,
     ATTR_BATTERY_LAST_REPORTED,

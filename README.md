@@ -6,7 +6,12 @@
 [![License][license-shield]](LICENSE)
 
 <!-- ha-marketplace:exclude-end -->
-**Battery Notes Plus** is an independent fork of [HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes), maintained separately with its own technical domain and update channel.
+**Battery Notes Plus** is an independently maintained fork of [HA-Battery-Notes](https://github.com/andrew-codechimp/HA-Battery-Notes). It uses the same Home Assistant integration domain, `battery_notes`, and has its own update channel.
+
+**Important:** Plus and upstream use the same domain and cannot run as separate
+integrations at the same time. Existing `battery_notes_plus` installations,
+storage, services, events, and templates are not migrated automatically; back up
+your configuration and update affected references before switching.
 
 ## Acknowledging the upstream project
 
@@ -14,19 +19,22 @@ Battery Notes Plus is built on the excellent [Battery Notes](https://github.com/
 
 ## Feature comparison
 
-| Feature | [Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) | Battery Notes Plus |
+The first group is the upstream foundation carried forward into Battery Notes
+Plus. The second group lists additions maintained specifically in Plus.
+
+| Feature | Battery Notes (upstream) | Battery Notes Plus |
 | --- | :---: | :---: |
-| Add battery notes to devices or entities, manually or through library discovery | Included | Included |
-| Battery+ sensor, battery type details, and low-battery detection | Included | Included |
-| Battery percentage and low-state templates | Included | Included |
-| Replacement date, replace button, and replacement actions | Included | Included |
-| Low-battery, last-reported, and last-replaced automations, events, and triggers | Included | Included |
-| Global and per-device low/increase thresholds | Included | Included |
+| Add battery notes to devices or entities, manually or through library discovery | Included | Inherited |
+| Battery+ sensor, battery type details, and low-battery detection | Included | Inherited |
+| Battery percentage and low-state templates | Included | Inherited |
+| Replacement date, replace button, and replacement actions | Included | Inherited |
+| Low-battery, last-reported, and last-replaced automations, events, and triggers | Included | Inherited |
+| Global and per-device low/increase thresholds | Included | Inherited |
 | Model-specific low and increase threshold defaults from the library | — | Plus-only |
 | Threshold groups and bulk threshold updates | — | Plus-only |
 | Estimated remaining battery life and confidence attribute | — | Plus-only |
 | Replacement history with optional notes (up to 100 entries per battery) | — | Plus-only |
-| Built-in shopping-list response grouped by battery type with quantities summed | — (community automations are available) | Plus-only |
+| Built-in shopping-list response grouped by battery type with quantities summed (upstream community automations are available) | — | Plus-only |
 
 The comparison reflects the upstream project's currently documented features;
 upstream may add or change features independently.
@@ -77,7 +85,7 @@ Add this repository to HACS as a custom integration:
 
 Add the Battery Notes Plus integration
 
-[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=battery_notes_plus)
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=battery_notes)
 
 Or go to Settings -> Devices & Services click "+ Add integration" and search for "Battery Notes Plus"
 
@@ -124,7 +132,7 @@ Thanks to everyone who has submitted devices to the library.
 
 <!---->
 
-[battery_notes_plus]: https://github.com/mythico007/HA-Battery-Notes-Plus
+[battery_notes]: https://github.com/mythico007/HA-Battery-Notes-Plus
 [commits-shield]: https://img.shields.io/github/commit-activity/y/mythico007/HA-Battery-Notes-Plus.svg?style=for-the-badge
 [commits]: https://github.com/mythico007/HA-Battery-Notes-Plus/commits/main
 [exampleimg]: example.png

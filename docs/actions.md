@@ -2,7 +2,7 @@
 
 ## Set Battery Replaced
 
-`battery_notes_plus.set_battery_replaced`
+`battery_notes.set_battery_replaced`
 
 For updating the [battery replaced date](./entities.md#battery-replaced). This allows you to change the date a battery was replaced.
 
@@ -13,7 +13,7 @@ See how to use this action in the [community contributions](./community.md)
 | `device_id`                                   | `yes`    | The device id that you want to change the battery replaced date for.                                                 |
 | `source_entity_id`                            | `yes`    | The entity id that you want to change the battery replaced date for (only used for entity associated battery notes). |
 | `datetime_replaced`                           | `yes`    | The optional datetime that you want to set the battery replaced to, if omitted the current date/time will be used.   |
-| `note`                                        | `yes`    | Optional note recorded with this replacement in the battery's history.                                               |
+| `note`                                        | `yes`    | **Battery Notes Plus addition:** optional note recorded with this replacement in the battery's history.              |
 
 You must specify either `device_id` or `source_entity_id`. If both are specified,
 `source_entity_id` takes precedence; the action does not fall back to the device
@@ -21,9 +21,9 @@ if that entity has no Battery Notes Plus note. This supports notes associated
 with a device or with an individual entity, whether or not the entity belongs to
 a device.
 
-## Get Battery Replacement History
+## Get Battery Replacement History (Battery Notes Plus addition)
 
-`battery_notes_plus.get_battery_replacement_history`
+`battery_notes.get_battery_replacement_history`
 
 Returns the replacement timeline for each configured battery note that has history.
 Each item includes its device/entity IDs, device name, battery type and quantity, and
@@ -48,9 +48,9 @@ battery_replacement_history:
         note: "Changed both cells"
 ```
 
-## Get Battery Shopping List
+## Get Battery Shopping List (Battery Notes Plus addition)
 
-`battery_notes_plus.get_battery_shopping_list`
+`battery_notes.get_battery_shopping_list`
 
 Returns only battery notes currently marked low, grouped by battery type. Each item
 includes the summed battery quantity and the contributing battery notes. The response
@@ -74,7 +74,7 @@ battery_shopping_list:
 
 ## Check Battery Last Replaced
 
-`battery_notes_plus.check_battery_last_replaced`
+`battery_notes.check_battery_last_replaced`
 
 For getting a response or raising events for devices that haven't replaced their battery.  
 
@@ -100,7 +100,7 @@ See how to use this action in the [community contributions](./community.md)
 
 ## Check Battery Last Reported
 
-`battery_notes_plus.check_battery_last_reported`
+`battery_notes.check_battery_last_reported`
 
 For getting a response or raising events for devices that haven't reported their battery level.  
 
@@ -124,7 +124,7 @@ See how to use this action in the [community contributions](./community.md)
 
 ## Check Battery Low
 
-`battery_notes_plus.check_battery_low`
+`battery_notes.check_battery_low`
 
 For getting a response or raising events for devices that have a battery low status.  
 

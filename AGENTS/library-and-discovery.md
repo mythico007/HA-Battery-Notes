@@ -41,7 +41,7 @@ For community data changes:
    after library changes reach `main`. Avoid unrelated generated-file churn.
 
 There are schemas at `library/schema.json` and
-`custom_components/battery_notes_plus/schema.json`. Review both when changing the
+`custom_components/battery_notes/schema.json`. Review both when changing the
 library format: CI validates against the former, while the updater copies the
 latter into runtime storage.
 

@@ -54,4 +54,4 @@ jobs:
         run: uv sync
 
       - name: Run mypy
-        run: uv run mypy custom_components/battery_notes_plus/ --check-untyped-defs
+        run: uv run mypy custom_components/battery_notes/ --check-untyped-defs

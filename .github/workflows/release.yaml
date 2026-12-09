@@ -32,6 +32,19 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name || inputs.tag_name }}
 
+      - name: "Locate the integration directory"
+        id: "integration"
+        shell: "bash"
+        run: |
+          if [[ -f "${GITHUB_WORKSPACE}/custom_components/battery_notes/manifest.json" ]]; then
+            echo "path=custom_components/battery_notes" >> "$GITHUB_OUTPUT"
+          elif [[ -f "${GITHUB_WORKSPACE}/custom_components/battery_notes_plus/manifest.json" ]]; then
+            echo "path=custom_components/battery_notes_plus" >> "$GITHUB_OUTPUT"
+          else
+            echo "Integration manifest not found for ${RELEASE_TAG}" >&2
+            exit 1
+          fi
+
       - name: "Adjust version number"
         shell: "bash"
         run: |
@@ -44,21 +57,21 @@ jobs:
             exit 1
           fi
           yq -i -o json '.version = strenv(RELEASE_TAG)' \
-            "${{ github.workspace }}/custom_components/battery_notes_plus/manifest.json"
+            "${{ github.workspace }}/${{ steps.integration.outputs.path }}/manifest.json"
 
       - name: "ZIP the integration directory"
         shell: "bash"
         run: |
-          cd "${{ github.workspace }}/custom_components/battery_notes_plus"
+          cd "${{ github.workspace }}/${{ steps.integration.outputs.path }}"
           zip battery_notes_plus.zip -r ./
 
       - name: "Attest build provenance"
         uses: actions/attest@v4
         with:
-          subject-path: ${{ github.workspace }}/custom_components/battery_notes_plus/battery_notes_plus.zip
+          subject-path: ${{ github.workspace }}/${{ steps.integration.outputs.path }}/battery_notes_plus.zip
 
       - name: "Upload the ZIP file to the release"
         uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ github.event.release.tag_name || inputs.tag_name }}
-          files: ${{ github.workspace }}/custom_components/battery_notes_plus/battery_notes_plus.zip
+          files: ${{ github.workspace }}/${{ steps.integration.outputs.path }}/battery_notes_plus.zip

@@ -1,10 +1,10 @@
 """Tests for Battery Notes Plus diagnostics."""
 
 import pytest
-from custom_components.battery_notes_plus.diagnostics import (
+from custom_components.battery_notes.diagnostics import (
     async_get_config_entry_diagnostics,
 )
-from custom_components.battery_notes_plus.library import DATA_LIBRARY
+from custom_components.battery_notes.library import DATA_LIBRARY
 from freezegun.api import FrozenDateTimeFactory
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.components.diagnostics import (
@@ -70,12 +70,12 @@ async def test_diagnostics_before_setup(
     hass: HomeAssistant, state: ConfigEntryState
 ) -> None:
     """Return saved diagnostics when runtime data has not been assigned."""
-    entry = MockConfigEntry(domain="battery_notes_plus", state=state)
+    entry = MockConfigEntry(domain="battery_notes", state=state)
 
     diagnostics = await async_get_config_entry_diagnostics(hass, entry)
 
     assert diagnostics["entry"]["entry_id"] == entry.entry_id
-    assert diagnostics["battery_notes_plus"] == {}
+    assert diagnostics["battery_notes"] == {}
 
 
 async def test_diagnostics_after_unload(
@@ -207,7 +207,7 @@ async def test_library_match(
     )
 
     assert diagnostics["library_loaded"] is True
-    assert diagnostics["battery_notes_plus"][subentry.subentry_id]["library_match"] == {
+    assert diagnostics["battery_notes"][subentry.subentry_id]["library_match"] == {
         "manufacturer": "Test Manufacturer",
         "model": "Specific sensor",
         "model_id": "S1",
@@ -244,7 +244,7 @@ async def test_child_device_diagnostics(
         hass, battery_note_config_entry
     )
 
-    note = diagnostics["battery_notes_plus"][subentry.subentry_id]
+    note = diagnostics["battery_notes"][subentry.subentry_id]
     assert "device_info" not in note
     assert note["library_match"] is None
     assert not note["orphaned"]

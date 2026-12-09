@@ -1,5 +1,13 @@
 # Battery Notes Plus for Home Assistant
 
+!!! warning "Integration domain"
+
+    Battery Notes Plus uses the upstream `battery_notes` domain and cannot run
+    alongside upstream Battery Notes as a separate integration. Existing
+    `battery_notes_plus` configurations, storage, services, events, and templates
+    are not migrated automatically. Back up your configuration and update affected
+    references before switching.
+
 Integration to add battery notes to a device or entity, with automatic discovery via a growing [battery library](library.md) for devices.  
 Track the battery type, when the battery was replaced, when a battery is low based on device or global thresholds and also when a battery hasn't been reported for a while.
 
@@ -8,6 +16,30 @@ record replacement history, and return a grouped shopping list of batteries
 that are currently low. Model-specific low and increase thresholds can be
 provided by the device library; threshold groups and per-note settings can
 override the defaults.
+
+## What comes from Battery Notes and what Plus adds
+
+Battery Notes Plus is built on the core features of the upstream
+[Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes)
+integration. These inherited features are available in both projects; the
+Plus-only additions are maintained in this fork.
+
+| Feature | Battery Notes (upstream) | Battery Notes Plus |
+| --- | :---: | :---: |
+| Device/entity battery notes and library discovery | Included | Inherited |
+| Battery+ and battery-low entities, templates, and thresholds | Included | Inherited |
+| Replacement dates, buttons, and automation events/triggers | Included | Inherited |
+| Last-reported and low-battery checks | Included | Inherited |
+| Model-specific threshold defaults from the library | — | Plus-only |
+| Threshold groups and bulk updates | — | Plus-only |
+| Estimated remaining battery life | — | Plus-only |
+| Replacement history with optional notes | — | Plus-only |
+| Built-in shopping-list response grouped by battery type | — (community automations are available) | Plus-only |
+
+The upstream project also has community automation examples for shopping lists;
+the built-in grouped response is a Battery Notes Plus addition. See
+[configuration](./configuration.md), [library](./library.md),
+[entities](./entities.md), and [actions](./actions.md) for details.
 
 **Dashboard cards usage**
 
@@ -56,7 +88,7 @@ This is for where a device does not have a typical battery percentage (or it is 
 Specifying a template for devices without a typical battery percentage will create a battery+ sensor.  
 You can specify a template that must return a percentage (0-100).
 
-Use `battery_notes_plus_source_entity()` to create reusable templates you can copy/paste between battery notes without editing entity IDs.
+Use `battery_notes_source_entity()` to create reusable templates you can copy/paste between battery notes without editing entity IDs.
 
 See [templates](./templates.md) for examples.
 
@@ -66,7 +98,7 @@ This is for where a device does not have a typical battery percentage or battery
 The battery percentage template above will also trigger low battery events/states so the battery low template is for legacy use.  
 You can specify a template that must return true when the battery is deemed low.
 
-Use `battery_notes_plus_source_entity()` to create reusable templates you can copy/paste between battery notes without editing entity IDs.
+Use `battery_notes_source_entity()` to create reusable templates you can copy/paste between battery notes without editing entity IDs.
 
 See [templates](./templates.md) for examples.
 

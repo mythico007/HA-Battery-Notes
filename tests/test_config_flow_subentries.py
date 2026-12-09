@@ -6,8 +6,8 @@ from types import MappingProxyType
 from unittest.mock import MagicMock, create_autospec, patch
 
 import pytest
-from custom_components.battery_notes_plus.config_flow import calc_config_attributes
-from custom_components.battery_notes_plus.const import (
+from custom_components.battery_notes.config_flow import calc_config_attributes
+from custom_components.battery_notes.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_BATTERY_INCREASE_THRESHOLD,
     CONF_BATTERY_LOW_TEMPLATE,
@@ -23,11 +23,11 @@ from custom_components.battery_notes_plus.const import (
     CONF_SOURCE_ENTITY_ID,
     SUBENTRY_BATTERY_NOTE,
 )
-from custom_components.battery_notes_plus.coordinator import (
+from custom_components.battery_notes.coordinator import (
     MY_KEY,
     BatteryNotesDomainConfig,
 )
-from custom_components.battery_notes_plus.library import (
+from custom_components.battery_notes.library import (
     DATA_LIBRARY,
     DeviceBatteryDetails,
     Library,
@@ -83,7 +83,7 @@ def mock_library(hass: HomeAssistant, request: pytest.FixtureRequest) -> MagicMo
 def mock_library_updater(request: pytest.FixtureRequest) -> Generator[MagicMock]:
     """Mock library updates to keep flows independent of the network."""
     with patch(
-        "custom_components.battery_notes_plus.config_flow.LibraryUpdater", autospec=True
+        "custom_components.battery_notes.config_flow.LibraryUpdater", autospec=True
     ) as updater:
         updater.return_value.time_to_update_library.return_value = getattr(
             request, "param", False

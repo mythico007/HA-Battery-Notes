@@ -24,14 +24,14 @@
         'name': None,
         'object_id_base': 'battery_plus_low',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'binary_sensor.door_battery',
           }),
         }),
         'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Battery low',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -85,14 +85,14 @@
         'name': None,
         'object_id_base': 'battery_replaced',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_replaced_button',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Battery replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -139,7 +139,7 @@
         'original_device_class': <SensorDeviceClass.TIMESTAMP: 'timestamp'>,
         'original_icon': None,
         'original_name': 'Battery last replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -183,14 +183,14 @@
         'name': None,
         'object_id_base': 'battery_type',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_type',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Battery type',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -240,14 +240,14 @@
         'name': None,
         'object_id_base': 'battery_battery_plus_low',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'binary_sensor.door_battery',
           }),
         }),
         'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Battery Battery low',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -301,14 +301,14 @@
         'name': None,
         'object_id_base': 'battery_battery_replaced',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_replaced_button',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Battery Battery replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -355,7 +355,7 @@
         'original_device_class': <SensorDeviceClass.TIMESTAMP: 'timestamp'>,
         'original_icon': None,
         'original_name': 'Battery Battery last replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -399,14 +399,14 @@
         'name': None,
         'object_id_base': 'battery_battery_type',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_type',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Battery Battery type',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -456,14 +456,14 @@
         'name': None,
         'object_id_base': 'door_battery_note_battery_plus_low',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'binary_sensor.door_battery',
           }),
         }),
         'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Door battery note Battery low',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -517,14 +517,14 @@
         'name': None,
         'object_id_base': 'door_battery_note_battery_replaced',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_replaced_button',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Door battery note Battery replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -571,7 +571,7 @@
         'original_device_class': <SensorDeviceClass.TIMESTAMP: 'timestamp'>,
         'original_icon': None,
         'original_name': 'Door battery note Battery last replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -615,14 +615,14 @@
         'name': None,
         'object_id_base': 'door_battery_note_battery_type',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_type',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Door battery note Battery type',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -676,7 +676,7 @@
         'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Battery low',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -730,14 +730,14 @@
         'name': None,
         'object_id_base': 'battery_replaced',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_replaced_button',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Battery replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -784,7 +784,7 @@
         'original_device_class': <SensorDeviceClass.TIMESTAMP: 'timestamp'>,
         'original_icon': None,
         'original_name': 'Battery last replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -830,7 +830,7 @@
         'name': None,
         'object_id_base': 'battery_plus',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'sensor.door_battery',
           }),
           'sensor': dict({
@@ -840,7 +840,7 @@
         'original_device_class': <SensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Battery+',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -898,14 +898,14 @@
         'name': None,
         'object_id_base': 'battery_type',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_type',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Battery type',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -959,7 +959,7 @@
         'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Battery Battery low',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1013,14 +1013,14 @@
         'name': None,
         'object_id_base': 'battery_battery_replaced',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_replaced_button',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Battery Battery replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1067,7 +1067,7 @@
         'original_device_class': <SensorDeviceClass.TIMESTAMP: 'timestamp'>,
         'original_icon': None,
         'original_name': 'Battery Battery last replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1113,7 +1113,7 @@
         'name': None,
         'object_id_base': 'battery_battery_plus',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'sensor.door_battery',
           }),
           'sensor': dict({
@@ -1123,7 +1123,7 @@
         'original_device_class': <SensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Battery Battery+',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1181,14 +1181,14 @@
         'name': None,
         'object_id_base': 'battery_battery_type',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_type',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Battery Battery type',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1242,7 +1242,7 @@
         'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Door battery note Battery low',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1296,14 +1296,14 @@
         'name': None,
         'object_id_base': 'door_battery_note_battery_replaced',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_replaced_button',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Door battery note Battery replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1350,7 +1350,7 @@
         'original_device_class': <SensorDeviceClass.TIMESTAMP: 'timestamp'>,
         'original_icon': None,
         'original_name': 'Door battery note Battery last replaced',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1396,7 +1396,7 @@
         'name': None,
         'object_id_base': 'door_battery_note_battery_plus',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'sensor.door_battery',
           }),
           'sensor': dict({
@@ -1406,7 +1406,7 @@
         'original_device_class': <SensorDeviceClass.BATTERY: 'battery'>,
         'original_icon': None,
         'original_name': 'Door battery note Battery+',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,
@@ -1464,14 +1464,14 @@
         'name': None,
         'object_id_base': 'door_battery_note_battery_type',
         'options': dict({
-          'battery_notes_plus': dict({
+          'battery_notes': dict({
             'entity_id': 'bn_door_battery_battery_type',
           }),
         }),
         'original_device_class': None,
         'original_icon': None,
         'original_name': 'Door battery note Battery type',
-        'platform': 'battery_notes_plus',
+        'platform': 'battery_notes',
         'previous_unique_id': None,
         'suggested_object_id': None,
         'supported_features': 0,

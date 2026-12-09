@@ -75,13 +75,13 @@ variables:
 
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_threshold
+    event_type: battery_notes_battery_threshold
     event_data:
       battery_low: true
     id: low
     alias: Battery went low
   - trigger: event
-    event_type: battery_notes_plus_battery_threshold
+    event_type: battery_notes_battery_threshold
     event_data:
       battery_low: false
     id: high
@@ -112,7 +112,7 @@ actions:
                 data:
                   title: |
                     {{ trigger.event.data.device_name }} Battery Low
-                  notification_id: "battery_notes_plus_threshold {{ trigger.event.data.device_id }}-{{ trigger.event.data.source_entity_id }}"
+                  notification_id: "battery_notes_threshold {{ trigger.event.data.device_id }}-{{ trigger.event.data.source_entity_id }}"
                   message: >
                     The device has a battery level of {{
                     trigger.event.data.battery_level }}% {{ '\n' -}} You need {{
@@ -132,7 +132,7 @@ actions:
             then:
               - action: persistent_notification.dismiss
                 data:
-                  notification_id: "battery_notes_plus_threshold {{ trigger.event.data.device_id }}-{{ trigger.event.data.source_entity_id }}"
+                  notification_id: "battery_notes_threshold {{ trigger.event.data.device_id }}-{{ trigger.event.data.source_entity_id }}"
           - alias: "Run user on high actions"
             choose: []
             default: !input "on_high_actions"

@@ -4,7 +4,7 @@ import json
 from unittest.mock import MagicMock, mock_open
 
 import pytest
-from custom_components.battery_notes_plus.library import Library, ModelInfo
+from custom_components.battery_notes.library import Library, ModelInfo
 
 
 @pytest.mark.parametrize(

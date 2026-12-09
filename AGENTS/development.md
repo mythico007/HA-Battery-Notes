@@ -31,9 +31,9 @@ dependencies in `pyproject.toml` and `uv.lock`.
 | Run a focused test module | `uv run --no-sync pytest tests/test_services.py -v` |
 | Check Ruff without changing files | `uv run --no-sync ruff check .` |
 | Check formatting without changing files | `uv run --no-sync ruff format --check --diff .` |
-| Check integration types | `uv run --no-sync mypy custom_components/battery_notes_plus/ --check-untyped-defs` |
+| Check integration types | `uv run --no-sync mypy custom_components/battery_notes/ --check-untyped-defs` |
 | Fix lint, format, and run mypy | `./scripts/lint` |
-| Run tests with coverage | `uv run --no-sync pytest tests --cov=custom_components.battery_notes_plus --cov-report=term-missing --cov-report=html` |
+| Run tests with coverage | `uv run --no-sync pytest tests --cov=custom_components.battery_notes --cov-report=term-missing --cov-report=html` |
 | Validate community library schema | `./scripts/validate_library` |
 | Check translation consistency | `uv run --no-sync pytest tests/test_translations.py -v` |
 | Preview documentation | `uv run zensical serve` |
@@ -44,7 +44,7 @@ whole repository, and then runs mypy; inspect its diff for unrelated changes.
 tool download. `.vscode/tasks.json` contains additional development tasks.
 
 For local integration testing, Home Assistant can run from the sibling Core
-checkout with this repository's `custom_components/battery_notes_plus` symlinked into
+checkout with this repository's `custom_components/battery_notes` symlinked into
 the chosen HA configuration directory's `custom_components` directory. Keep that
 development configuration separate from automated tests and out of commits.
 

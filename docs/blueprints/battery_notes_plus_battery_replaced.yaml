@@ -23,14 +23,14 @@ blueprint:
 
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_increased
+    event_type: battery_notes_battery_increased
 
 conditions:
   - alias: User pick
     condition: !input additional_conditions
 
 actions:
-  - action: battery_notes_plus.set_battery_replaced
+  - action: battery_notes.set_battery_replaced
     data:
       device_id: "{{ trigger.event.data.device_id }}"
       source_entity_id: "{{ trigger.event.data.source_entity_id }}"

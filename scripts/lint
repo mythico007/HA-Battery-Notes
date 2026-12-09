@@ -11,6 +11,6 @@ echo "Running ruff formatting..."
 uv run ruff format .
 
 echo "Running mypy type checking..."
-uv run mypy custom_components/battery_notes_plus/ --check-untyped-defs
+uv run mypy custom_components/battery_notes/ --check-untyped-defs
 
 echo "Lint completed successfully!"

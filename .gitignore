@@ -21,4 +21,4 @@ config/*
 .DS_Store
 config/configuration.yaml
 backup/*
-custom_components/battery_notes_plus/frontend/node_modules
+custom_components/battery_notes/frontend/node_modules

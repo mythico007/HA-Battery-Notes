@@ -147,7 +147,7 @@ You will still see your battery note entities within the device page and they wo
 You can edit a battery note for a device by going into the Battery Notes Plus integration, choosing the device and configuring it there.
 A Battery Note no longer has entities itself, but you can still see all the entities, grouped by device, by clicking on the xx entities just under the Battery Notes Plus service within the integration page.
 
-## Why do I have a battery_notes_plus section in my configuration.yaml?
+## Why do I have a battery_notes section in my configuration.yaml?
 
 This was required prior to version 3, you can safely remove it and and any configuration details within it.  Once you have removed it and saved your configuration ensure you go into developer tools and check your configuration before restarting Home Assistant.
 

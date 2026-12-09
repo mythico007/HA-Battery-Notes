@@ -3,8 +3,8 @@
 from types import MappingProxyType
 
 import pytest
-from custom_components.battery_notes_plus.config_flow import calc_config_attributes
-from custom_components.battery_notes_plus.const import (
+from custom_components.battery_notes.config_flow import calc_config_attributes
+from custom_components.battery_notes.const import (
     CONF_ADVANCED_SETTINGS,
     CONF_AUTO_REPLACE_BATTERY,
     CONF_BATTERY_LOW_THRESHOLD,
@@ -373,7 +373,7 @@ async def test_delete_threshold_group_clears_note_assignments(
     }
 
 
-async def test_bulk_update_selected_battery_notes_plus(
+async def test_bulk_update_selected_battery_notes(
     hass: HomeAssistant, mock_config_entry: MockConfigEntry
 ) -> None:
     """Test bulk update changes selected notes only and supports group assignment."""

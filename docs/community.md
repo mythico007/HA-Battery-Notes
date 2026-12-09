@@ -43,7 +43,7 @@ The overview video is available on YouTube [here](https://youtu.be/D403Vy2VaFA)
 
 ``` yaml
 {% set ns_batteries = namespace(batteries={}) %}
-{% for entity_id in integration_entities('battery_notes_plus') if entity_id is search('_battery_type$', ignorecase=False) -%}
+{% for entity_id in integration_entities('battery_notes') if entity_id is search('_battery_type$', ignorecase=False) -%}
  {% set battery_type = states[entity_id].state %}
  {% set battery_split = battery_type.split('×') %}
  {% if battery_split | length > 1 %}
@@ -124,13 +124,13 @@ description: Battery Low Notification with auto dismiss
 mode: queued
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_threshold
+    event_type: battery_notes_battery_threshold
     event_data:
       battery_low: true
     id: low
     alias: Battery went low
   - trigger: event
-    event_type: battery_notes_plus_battery_threshold
+    event_type: battery_notes_battery_threshold
     event_data:
       battery_low: false
     id: high
@@ -178,7 +178,7 @@ triggers:
     at: "09:00:00"
 conditions: []
 actions:
-  - action: battery_notes_plus.check_battery_low
+  - action: battery_notes.check_battery_low
 ```
 
 ### Check Battery Low weekly reminder
@@ -198,7 +198,7 @@ triggers:
     to: "on"
 conditions: []
 actions:
-  - action: battery_notes_plus.check_battery_low
+  - action: battery_notes.check_battery_low
     data: {}
 ```
 
@@ -214,7 +214,7 @@ triggers:
     at: "09:00:00"
 conditions: []
 actions:
-  - action: battery_notes_plus.check_battery_low
+  - action: battery_notes.check_battery_low
     metadata: {}
     data:
       raise_events: false
@@ -248,15 +248,15 @@ triggers:
   - trigger: time
     at: "09:00:00"
   - trigger: event
-    event_type: battery_notes_plus_battery_threshold
+    event_type: battery_notes_battery_threshold
   - trigger: event
-    event_type: battery_notes_plus_battery_replaced
+    event_type: battery_notes_battery_replaced
 conditions: []
 actions:
   - variables:
       todo_list: todo.shopping_list
       prefix: "Batteries: "
-  - action: battery_notes_plus.check_battery_low
+  - action: battery_notes.check_battery_low
     data:
       raise_events: false
     response_variable: battery_check_response
@@ -342,10 +342,10 @@ description: Battery Replaced
 mode: queued
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_increased
+    event_type: battery_notes_battery_increased
 conditions: []
 actions:
-  - action: battery_notes_plus.set_battery_replaced
+  - action: battery_notes.set_battery_replaced
     data:
       device_id: "{{ trigger.event.data.device_id }}"
       source_entity_id: "{{ trigger.event.data.source_entity_id }}"
@@ -359,7 +359,7 @@ description: Battery Increased Notification
 mode: queued
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_increased
+    event_type: battery_notes_battery_increased
 conditions: []
 actions:
   - action: persistent_notification.create
@@ -384,7 +384,7 @@ triggers:
     at: "09:00:00"
 conditions: []
 actions:
-  - action: battery_notes_plus.check_battery_last_reported
+  - action: battery_notes.check_battery_last_reported
     data:
       days_last_reported: 2
 ```
@@ -404,7 +404,7 @@ mode: queued
 max: 30
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_not_reported
+    event_type: battery_notes_battery_not_reported
 conditions: []
 actions:
   - action: persistent_notification.create
@@ -427,7 +427,7 @@ It then adds all devices to a todo list.
 
 ``` yaml
 sequence:
-  - action: battery_notes_plus.check_battery_last_replaced
+  - action: battery_notes.check_battery_last_replaced
     data:
       days_last_replaced: 365
       raise_events: false
@@ -461,7 +461,7 @@ triggers:
     value_template: "{{ now().day == 1 }}"
 conditions: []
 actions:
-  - action: battery_notes_plus.check_battery_last_replaced
+  - action: battery_notes.check_battery_last_replaced
     data:
       days_last_replaced: 365
 ```
@@ -481,7 +481,7 @@ mode: queued
 max: 30
 triggers:
   - trigger: event
-    event_type: battery_notes_plus_battery_not_replaced
+    event_type: battery_notes_battery_not_replaced
 conditions: []
 actions:
   - action: persistent_notification.create
@@ -502,7 +502,7 @@ To call the battery replaced action from an entity trigger you will need the dev
 
 ``` yaml
 actions:
-  - action: battery_notes_plus.set_battery_replaced
+  - action: battery_notes.set_battery_replaced
     data:
       device_id: "{{ device_id(trigger.entity_id) }}"
 ```

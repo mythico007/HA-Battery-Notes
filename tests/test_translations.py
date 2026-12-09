@@ -9,10 +9,10 @@ from typing import Any, cast
 
 import yaml
 
-TRANSLATIONS_DIR = Path("custom_components/battery_notes_plus/translations")
-SERVICES_FILE = Path("custom_components/battery_notes_plus/services.yaml")
-TRIGGERS_FILE = Path("custom_components/battery_notes_plus/triggers.yaml")
-ICONS_FILE = Path("custom_components/battery_notes_plus/icons.json")
+TRANSLATIONS_DIR = Path("custom_components/battery_notes/translations")
+SERVICES_FILE = Path("custom_components/battery_notes/services.yaml")
+TRIGGERS_FILE = Path("custom_components/battery_notes/triggers.yaml")
+ICONS_FILE = Path("custom_components/battery_notes/icons.json")
 PLACEHOLDER_PATTERN = re.compile(r"\{([A-Za-z0-9_]+)\}")
 
 

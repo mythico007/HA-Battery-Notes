@@ -1,0 +1,14 @@
+{
+  "domain": "battery_notes",
+  "name": "Battery Notes Plus",
+  "categories": [ "helpers" ],
+  "codeowners": [
+    "@mythico007"
+  ],
+  "config_flow": true,
+  "documentation": "https://mythico007.github.io/HA-Battery-Notes-Plus/",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/mythico007/ha-battery-notes-plus/issues",
+  "version": "3.0.0-dev"
+}

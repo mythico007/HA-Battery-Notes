@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, Mock
 
 import probatio
 import pytest
-from custom_components.battery_notes_plus.const import (
+from custom_components.battery_notes.const import (
     ATTR_BATTERY_LEVEL,
     ATTR_BATTERY_LOW,
     ATTR_BATTERY_THRESHOLD_REMINDER,
@@ -47,12 +47,12 @@ from . import setup_integration
 
 pytestmark = pytest.mark.usefixtures("mock_library_updater", "_mock_library_file")
 
-TRIGGER_KEY = "battery_notes_plus.battery_was_replaced"
-INCREASED_TRIGGER_KEY = "battery_notes_plus.battery_has_increased"
-LOW_TRIGGER_KEY = "battery_notes_plus.battery_became_low"
-RECOVERY_TRIGGER_KEY = "battery_notes_plus.battery_no_longer_low"
-NOT_REPORTED_TRIGGER_KEY = "battery_notes_plus.battery_was_not_reported"
-NOT_REPLACED_TRIGGER_KEY = "battery_notes_plus.battery_was_not_replaced"
+TRIGGER_KEY = "battery_notes.battery_was_replaced"
+INCREASED_TRIGGER_KEY = "battery_notes.battery_has_increased"
+LOW_TRIGGER_KEY = "battery_notes.battery_became_low"
+RECOVERY_TRIGGER_KEY = "battery_notes.battery_no_longer_low"
+NOT_REPORTED_TRIGGER_KEY = "battery_notes.battery_was_not_reported"
+NOT_REPLACED_TRIGGER_KEY = "battery_notes.battery_was_not_replaced"
 BUTTON_UNIQUE_ID = "bn_door_battery_battery_replaced_button"
 
 
